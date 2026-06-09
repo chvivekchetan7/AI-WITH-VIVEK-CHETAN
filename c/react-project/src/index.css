@@ -1,0 +1,124 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-cyber-dark text-slate-200 transition-colors duration-500 overflow-x-hidden font-inter;
+  }
+}
+
+/* Custom UI styling definitions */
+@layer components {
+  .glass-panel {
+    background: rgba(15, 12, 28, 0.7);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .dark .glass-panel:hover {
+    border-color: rgba(0, 242, 255, 0.3);
+    box-shadow: 0 0 25px rgba(0, 242, 255, 0.1);
+  }
+
+  .light .glass-panel {
+    background: rgba(255, 255, 255, 0.85);
+    border: 1px solid rgba(0, 0, 0, 0.05);
+    box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.08);
+    @apply text-slate-800;
+  }
+
+  .light .glass-panel:hover {
+    border-color: rgba(182, 0, 248, 0.3);
+    box-shadow: 0 0 25px rgba(182, 0, 248, 0.08);
+  }
+
+  .neon-text-cyan {
+    text-shadow: 0 0 10px rgba(0, 242, 255, 0.6), 0 0 20px rgba(0, 242, 255, 0.2);
+  }
+
+  .neon-text-purple {
+    text-shadow: 0 0 10px rgba(182, 0, 248, 0.6), 0 0 20px rgba(182, 0, 248, 0.2);
+  }
+
+  .neon-gradient-text {
+    background: linear-gradient(135deg, #00f2ff 0%, #b600f8 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .btn-cyber {
+    background: linear-gradient(135deg, #00f2ff 0%, #b600f8 100%);
+    position: relative;
+    z-index: 1;
+    transition: all 0.3s ease;
+    overflow: hidden;
+  }
+
+  .btn-cyber::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: linear-gradient(135deg, #b600f8 0%, #00f2ff 100%);
+    z-index: -1;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+  }
+
+  .btn-cyber:hover::before {
+    opacity: 1;
+  }
+
+  .btn-cyber:hover {
+    box-shadow: 0 0 25px rgba(0, 242, 255, 0.6);
+    transform: translateY(-2px);
+  }
+}
+
+/* Custom scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #050308;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(0, 242, 255, 0.3);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 242, 255, 0.6);
+}
+
+/* Scanline Effect */
+.scanlines {
+  position: fixed;
+  top: 0; left: 0; width: 100%; height: 100%;
+  background: linear-gradient(
+      rgba(18, 16, 16, 0) 50%, 
+      rgba(0, 0, 0, 0.25) 50%
+  ), linear-gradient(
+      90deg,
+      rgba(255, 0, 0, 0.06),
+      rgba(0, 255, 0, 0.02),
+      rgba(0, 0, 255, 0.06)
+  );
+  background-size: 100% 4px, 6px 100%;
+  z-index: 99;
+  pointer-events: none;
+  opacity: 0.35;
+}
+
+/* Hologram Hover 3D Shift */
+.hologram-card {
+  transform-style: preserve-3d;
+  perspective: 1000px;
+  transition: transform 0.5s ease;
+}
+
+.hologram-card:hover {
+  transform: translateY(-5px) rotateX(4deg) rotateY(-4deg);
+}

@@ -1,0 +1,650 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Vivek Chetan — Future of AI</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&amp;family=Space+Mono:wght@400;700&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-tertiary-fixed": "#3f0019",
+                    "on-surface": "#e5e2e3",
+                    "surface": "#131314",
+                    "primary-fixed-dim": "#00dbe7",
+                    "outline-variant": "#3a494b",
+                    "on-tertiary": "#66002c",
+                    "on-primary-fixed-variant": "#004f54",
+                    "inverse-primary": "#00696f",
+                    "primary-container": "#00f2ff",
+                    "on-primary": "#00363a",
+                    "on-surface-variant": "#b9cacb",
+                    "tertiary-fixed": "#ffd9e0",
+                    "surface-container-highest": "#353436",
+                    "tertiary-container": "#ffcfd8",
+                    "outline": "#849495",
+                    "primary": "#e1fdff",
+                    "secondary-container": "#b600f8",
+                    "on-tertiary-container": "#be0059",
+                    "on-background": "#e5e2e3",
+                    "inverse-surface": "#e5e2e3",
+                    "tertiary-fixed-dim": "#ffb1c3",
+                    "on-primary-fixed": "#002022",
+                    "surface-bright": "#3a393a",
+                    "secondary": "#ebb2ff",
+                    "on-secondary-container": "#fff6fc",
+                    "surface-tint": "#00dbe7",
+                    "tertiary": "#fff5f6",
+                    "on-tertiary-fixed-variant": "#8f0041",
+                    "inverse-on-surface": "#313031",
+                    "on-secondary": "#520072",
+                    "on-error": "#690005",
+                    "secondary-fixed-dim": "#ebb2ff",
+                    "surface-variant": "#353436",
+                    "background": "#131314",
+                    "on-error-container": "#ffdad6",
+                    "on-secondary-fixed-variant": "#74009f",
+                    "surface-container": "#201f20",
+                    "error": "#ffb4ab",
+                    "error-container": "#93000a",
+                    "surface-container-high": "#2a2a2b",
+                    "primary-fixed": "#74f5ff",
+                    "on-primary-container": "#006a71",
+                    "surface-container-lowest": "#0e0e0f",
+                    "surface-dim": "#131314",
+                    "surface-container-low": "#1c1b1c",
+                    "secondary-fixed": "#f8d8ff",
+                    "on-secondary-fixed": "#320047"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "spacing": {
+                    "gutter": "24px",
+                    "container-max": "1440px",
+                    "margin-desktop": "80px",
+                    "base": "8px",
+                    "margin-mobile": "20px"
+            },
+            "fontFamily": {
+                    "headline-lg": ["Sora"],
+                    "label-sm": ["Space Mono"],
+                    "body-md": ["Inter"],
+                    "body-lg": ["Inter"],
+                    "headline-lg-mobile": ["Sora"],
+                    "headline-xl": ["Sora"],
+                    "label-md": ["Space Mono"],
+                    "display-lg": ["Sora"]
+            },
+            "fontSize": {
+                    "headline-lg": ["32px", {"lineHeight": "40px", "fontWeight": "600"}],
+                    "label-sm": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "500"}],
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                    "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                    "headline-xl": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "label-md": ["14px", {"lineHeight": "20px", "letterSpacing": "0.1em", "fontWeight": "500"}],
+                    "display-lg": ["72px", {"lineHeight": "80px", "letterSpacing": "-0.04em", "fontWeight": "800"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body {
+            background-color: #131314;
+            color: #e5e2e3;
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+
+        .glass-panel {
+            background: rgba(20, 20, 22, 0.7);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .glass-panel:hover {
+            border-color: rgba(0, 242, 255, 0.5);
+            box-shadow: 0 0 20px rgba(0, 242, 255, 0.15);
+        }
+
+        .text-glow-cyan {
+            text-shadow: 0 0 10px rgba(0, 219, 231, 0.8);
+        }
+
+        .neon-gradient-text {
+            background: linear-gradient(to right, #00dbe7, #b600f8);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #00dbe7 0%, #b600f8 100%);
+            box-shadow: 0 0 15px rgba(0, 242, 255, 0.5);
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 30px rgba(0, 242, 255, 0.7);
+        }
+
+        .hologram-card {
+            transform-style: preserve-3d;
+            perspective: 1000px;
+        }
+
+        @keyframes scanline {
+            0% { transform: translateY(-100%); }
+            100% { transform: translateY(100%); }
+        }
+
+        .scanline-effect::after {
+            content: "";
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: linear-gradient(to bottom, transparent, rgba(0, 242, 255, 0.1), transparent);
+            animation: scanline 8s linear infinite;
+            pointer-events: none;
+        }
+    </style>
+</head>
+<body class="bg-background selection:bg-primary-container selection:text-on-primary-container">
+<!-- Top Navigation Bar -->
+<nav class="fixed top-0 w-full z-50 bg-surface/70 backdrop-blur-3xl border-b border-white/20 shadow-[0_0_30px_rgba(0,0,0,0.5)]">
+<div class="flex justify-between items-center max-w-container-max mx-auto px-margin-desktop h-20">
+<div class="font-headline-lg text-headline-lg font-extrabold text-primary drop-shadow-[0_0_10px_rgba(0,219,231,0.8)]">
+                Vivek Chetan
+            </div>
+<div class="hidden md:flex gap-8 items-center">
+<a class="font-label-md text-label-md text-primary-fixed-dim relative after:content-[''] after:absolute after:-bottom-2 after:left-1/2 after:-translate-x-1/2 after:w-1 after:h-1 after:bg-primary-container after:rounded-full after:shadow-[0_0_8px_#00f2ff] hover:text-primary transition-all duration-300" href="#ai-tech">AI Technologies</a>
+<a class="font-label-md text-label-md text-on-surface-variant hover:text-primary transition-all duration-300" href="#tools">Tools</a>
+<a class="font-label-md text-label-md text-on-surface-variant hover:text-primary transition-all duration-300" href="#learning">Learning Hub</a>
+<a class="font-label-md text-label-md text-on-surface-variant hover:text-primary transition-all duration-300" href="#contact">Contact</a>
+</div>
+<div class="flex items-center gap-4">
+<button class="material-symbols-outlined text-primary hover:scale-105 active:scale-95 transition-all">dark_mode</button>
+<div class="md:hidden material-symbols-outlined text-on-surface">menu</div>
+</div>
+</div>
+</nav>
+<!-- Hero Section -->
+<header class="relative min-h-screen flex items-center justify-center pt-20 overflow-hidden">
+<!-- STITCH_SHADER_START:ANIMATION_1 class="absolute inset-0 w-full h-full z-0 opacity-60" -->
+<div class="absolute inset-0 w-full h-full z-0 opacity-60" style="display:block;">
+<canvas id="shader-canvas-ANIMATION_1" style="display:block;width:100%;height:100%"></canvas>
+<script>
+(function() {
+  const canvas = document.getElementById('shader-canvas-ANIMATION_1');
+
+  // Sync the WebGL drawing-buffer size with the CSS-driven layout size.
+  // This fires on initial layout and whenever the element is resized.
+  function syncSize() {
+    const w = canvas.clientWidth  || 1280;
+    const h = canvas.clientHeight || 720;
+    if (canvas.width !== w || canvas.height !== h) {
+      canvas.width  = w;
+      canvas.height = h;
+    }
+  }
+  if (typeof ResizeObserver !== 'undefined') {
+    new ResizeObserver(syncSize).observe(canvas);
+  }
+  syncSize();
+
+  const gl = canvas.getContext('webgl') || canvas.getContext('experimental-webgl');
+  if (!gl) return;
+  const vs = `attribute vec2 a_position;
+varying vec2 v_texCoord;
+void main() {
+  v_texCoord = a_position * 0.5 + 0.5;
+  gl_Position = vec4(a_position, 0.0, 1.0);
+}`;
+  const fs = `precision highp float;
+varying vec2 v_texCoord;
+uniform float u_time;
+uniform vec2 u_resolution;
+uniform vec2 u_mouse;
+
+float noise(vec2 p) {
+    return fract(sin(dot(p, vec2(12.9898, 78.233))) * 43758.5453);
+}
+
+void main() {
+    vec2 uv = v_texCoord;
+    vec2 center = u_mouse / u_resolution;
+    
+    // Create a flowing neural network / plasma effect
+    float t = u_time * 0.2;
+    vec3 color = vec3(0.05, 0.02, 0.1); // Deep base
+    
+    for(float i = 1.0; i < 4.0; i++) {
+        uv.x += sin(uv.y * 3.0 * i + t) * 0.1;
+        uv.y += cos(uv.x * 3.0 * i + t) * 0.1;
+        float dist = length(uv - center);
+        float glow = 0.002 / (dist * dist + 0.001);
+        color += vec3(0.2, 0.4, 0.8) * glow * (1.0/i);
+    }
+    
+    // Add grid lines
+    vec2 grid = fract(uv * 20.0);
+    float line = smoothstep(0.02, 0.0, abs(grid.x - 0.5)) + smoothstep(0.02, 0.0, abs(grid.y - 0.5));
+    color += vec3(0.3, 0.0, 0.6) * line * 0.1;
+    
+    gl_FragColor = vec4(color, 1.0);
+}`;
+  function cs(type, src) {
+    const s = gl.createShader(type);
+    gl.shaderSource(s, src);
+    gl.compileShader(s);
+    return s;
+  }
+  const prog = gl.createProgram();
+  gl.attachShader(prog, cs(gl.VERTEX_SHADER, vs));
+  gl.attachShader(prog, cs(gl.FRAGMENT_SHADER, fs));
+  gl.linkProgram(prog);
+  gl.useProgram(prog);
+  const buf = gl.createBuffer();
+  gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1, 1,-1, -1,1, 1,1]), gl.STATIC_DRAW);
+  const pos = gl.getAttribLocation(prog, 'a_position');
+  gl.enableVertexAttribArray(pos);
+  gl.vertexAttribPointer(pos, 2, gl.FLOAT, false, 0, 0);
+  const uTime = gl.getUniformLocation(prog, 'u_time');
+  const uRes = gl.getUniformLocation(prog, 'u_resolution');
+  const uMouse = gl.getUniformLocation(prog, 'u_mouse');
+
+  // u_mouse is in pixel coordinates matching u_resolution (ShaderToy convention).
+  // Shaders that need normalized coords should use: u_mouse / u_resolution.
+  let mouse = { x: canvas.width / 2, y: canvas.height / 2 };
+  window.addEventListener('mousemove', (event) => {
+    const rect = canvas.getBoundingClientRect();
+    if (rect.width && rect.height) {
+      const nx = (event.clientX - rect.left) / rect.width;
+      const ny = 1.0 - (event.clientY - rect.top) / rect.height;
+      mouse.x = nx * canvas.width;
+      mouse.y = ny * canvas.height;
+    }
+  });
+
+  function render(t) {
+    if (typeof ResizeObserver === 'undefined') syncSize();
+    gl.viewport(0, 0, canvas.width, canvas.height);
+    if (uTime) gl.uniform1f(uTime, t * 0.001);
+    if (uRes) gl.uniform2f(uRes, canvas.width, canvas.height);
+    if (uMouse) gl.uniform2f(uMouse, mouse.x, mouse.y);
+    gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+    requestAnimationFrame(render);
+  }
+  render(0);
+})();
+</script>
+</div>
+<!-- STITCH_SHADER_END:ANIMATION_1 -->
+<div class="relative z-10 max-w-container-max mx-auto px-margin-desktop text-center">
+<div class="mb-6 inline-block px-4 py-1 border border-primary/30 rounded-full bg-primary/5 backdrop-blur-md">
+<span class="font-label-sm text-label-sm text-primary uppercase tracking-widest">Sentient Architecture 2.0</span>
+</div>
+<h1 class="font-display-lg text-display-lg mb-8 neon-gradient-text leading-tight">
+                The Future of Artificial Intelligence <br/> Starts Here
+            </h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-3xl mx-auto mb-12">
+                Precision engineering meets cinematic clarity. Explore the deep-space landscape of neural networks, AGI, and the tools defining the next century of intelligence.
+            </p>
+<div class="flex flex-col md:flex-row gap-6 justify-center items-center">
+<a class="btn-primary px-10 py-4 rounded-lg font-label-md text-label-md text-on-primary-fixed font-bold uppercase tracking-widest" href="#ai-tech">
+                    Explore AI
+                </a>
+<a class="glass-panel px-10 py-4 rounded-lg font-label-md text-label-md text-primary border border-white/20 hover:bg-white/5 uppercase tracking-widest" href="#tools">
+                    Discover Tools
+                </a>
+</div>
+</div>
+<!-- Floating Holographic Cards -->
+<div class="hidden lg:block absolute bottom-20 left-20 z-20">
+<div class="glass-panel p-6 w-64 rounded-xl border-l-4 border-l-primary-container hologram-card" style="transform: rotateY(15deg) rotateX(10deg);">
+<div class="font-label-sm text-label-sm text-on-surface-variant mb-2">NETWORK LATENCY</div>
+<div class="font-headline-lg text-headline-lg text-primary-container font-bold">2.4ms</div>
+<div class="w-full h-1 bg-surface-container mt-4 relative overflow-hidden">
+<div class="absolute h-full bg-primary-container w-3/4 animate-pulse"></div>
+</div>
+</div>
+</div>
+<div class="hidden lg:block absolute bottom-40 right-20 z-20">
+<div class="glass-panel p-6 w-72 rounded-xl border-r-4 border-r-secondary-container hologram-card" style="transform: rotateY(-15deg) rotateX(10deg);">
+<div class="font-label-sm text-label-sm text-on-surface-variant mb-2">AGI PROGRESSION</div>
+<div class="flex items-end gap-2">
+<div class="font-headline-lg text-headline-lg text-secondary font-bold">84%</div>
+<div class="font-label-sm text-label-sm text-secondary mb-2">STABLE</div>
+</div>
+<div class="mt-4 flex gap-1 h-8 items-end">
+<div class="w-2 bg-secondary/20 h-4"></div>
+<div class="w-2 bg-secondary/40 h-6"></div>
+<div class="w-2 bg-secondary h-8 animate-bounce"></div>
+<div class="w-2 bg-secondary/60 h-5"></div>
+</div>
+</div>
+</div>
+</header>
+<!-- About AI Section -->
+<section class="py-32 relative bg-surface-container-lowest overflow-hidden">
+<div class="max-w-container-max mx-auto px-margin-desktop grid md:grid-cols-2 gap-20 items-center">
+<div class="relative group">
+<div class="absolute -inset-4 bg-primary/10 blur-3xl opacity-30 group-hover:opacity-50 transition-opacity"></div>
+<div class="glass-panel aspect-square rounded-2xl overflow-hidden relative border border-white/10 scanline-effect">
+<img class="w-full h-full object-cover mix-blend-lighten grayscale hover:grayscale-0 transition-all duration-700 scale-110 group-hover:scale-100" data-alt="A macro shot of a complex silicon AI processor chip with glowing blue and violet neural pathways illuminated from within. The background is a dark, cinematic technological void with floating data particles and ethereal light beams. The aesthetic is high-fidelity, futuristic hardware photography with sharp focus and deep shadows." src="https://lh3.googleusercontent.com/aida-public/AB6AXuC0i8pjYzlKt1CHhHks12G0Z2vlznxowdUaZxggVr85NSruWiuRlnjIsWRnye_Dl9zF5UV4-akDpZujNG5mQLB9oAvIsGoVXGfk4_MeAIFGVq7Cgpaya9CNZzpI020W8YrMyTzb9nCvtU66b1QoqM98T94SqYV4lrlwxikJ0ggx6hntqWza6MlstD1ziH4vD4MKjmfmi784eF98D8iw86DuwgA599Tz3egKDrqPGRscIF3FHnBZThCCgPb-JweMkc6XnC_1S8Y7Iw"/>
+</div>
+</div>
+<div>
+<h2 class="font-headline-xl text-headline-xl mb-8 text-primary">Deciphering <br/> Universal Intelligence</h2>
+<div class="space-y-6">
+<div class="p-6 glass-panel rounded-xl border-l-2 border-primary">
+<h3 class="font-headline-lg text-headline-lg text-primary mb-2">Machine Learning</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">The architecture of adaptation. Systems that evolve through statistical patterns rather than explicit commands.</p>
+</div>
+<div class="p-6 glass-panel rounded-xl border-l-2 border-secondary">
+<h3 class="font-headline-lg text-headline-lg text-secondary mb-2">Deep Learning</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">Multi-layered neural networks mimicking the biological cortex to achieve superhuman recognition and synthesis.</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Advanced AI Technologies -->
+<section class="py-32 bg-background" id="ai-tech">
+<div class="max-w-container-max mx-auto px-margin-desktop">
+<div class="text-center mb-24">
+<h2 class="font-display-lg text-display-lg-mobile md:text-headline-xl mb-4 text-primary">Technological Frontier</h2>
+<div class="h-1 w-24 bg-gradient-to-right from-primary to-secondary mx-auto"></div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+<!-- Tech Card 1 -->
+<div class="glass-panel p-8 rounded-2xl group hover:-translate-y-2">
+<span class="material-symbols-outlined text-4xl text-primary mb-6 block group-hover:scale-110 transition-transform">neurology</span>
+<h3 class="font-headline-lg text-headline-lg mb-4 text-on-surface">Generative AI</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">Architecting new realities from textual prompts to high-fidelity multidimensional assets.</p>
+</div>
+<!-- Tech Card 2 -->
+<div class="glass-panel p-8 rounded-2xl group hover:-translate-y-2 border-secondary/20">
+<span class="material-symbols-outlined text-4xl text-secondary mb-6 block group-hover:scale-110 transition-transform">visibility</span>
+<h3 class="font-headline-lg text-headline-lg mb-4 text-on-surface">Computer Vision</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">Providing machines the sensory apparatus to perceive, interpret, and act upon the visual world.</p>
+</div>
+<!-- Tech Card 3 -->
+<div class="glass-panel p-8 rounded-2xl group hover:-translate-y-2">
+<span class="material-symbols-outlined text-4xl text-primary-container mb-6 block group-hover:scale-110 transition-transform">terminal</span>
+<h3 class="font-headline-lg text-headline-lg mb-4 text-on-surface">NLP</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">Bridging the gap between human linguistics and machine binary with semantic precision.</p>
+</div>
+<!-- Tech Card 4 -->
+<div class="glass-panel p-8 rounded-2xl group hover:-translate-y-2">
+<span class="material-symbols-outlined text-4xl text-tertiary-fixed-dim mb-6 block group-hover:scale-110 transition-transform">precision_manufacturing</span>
+<h3 class="font-headline-lg text-headline-lg mb-4 text-on-surface">AI Robotics</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">The physical manifestation of intelligence. Autonomous actuators for a complex physical reality.</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Popular Free AI Tools -->
+<section class="py-32 bg-surface-container-low" id="tools">
+<div class="max-w-container-max mx-auto px-margin-desktop">
+<div class="flex flex-col md:flex-row justify-between items-end mb-16 gap-8">
+<div>
+<h2 class="font-headline-xl text-headline-xl text-primary mb-4">Neural Utility Hub</h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant">The most potent AI tools available for immediate deployment.</p>
+</div>
+<div class="flex gap-4">
+<button class="px-6 py-2 glass-panel rounded-full text-label-md font-bold text-primary active:bg-primary active:text-on-primary transition-colors">Chat</button>
+<button class="px-6 py-2 glass-panel rounded-full text-label-md font-bold text-on-surface-variant hover:text-primary transition-colors">Visual</button>
+<button class="px-6 py-2 glass-panel rounded-full text-label-md font-bold text-on-surface-variant hover:text-primary transition-colors">Code</button>
+</div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+<!-- Tool 1 -->
+<div class="glass-panel p-1 rounded-2xl hover:border-primary/50 transition-colors">
+<div class="p-8 h-full bg-surface-container-highest rounded-xl">
+<div class="flex justify-between items-start mb-6">
+<div class="w-12 h-12 rounded-lg bg-primary-container flex items-center justify-center text-on-primary-container font-bold text-2xl">C</div>
+<span class="px-3 py-1 bg-primary/10 text-primary-fixed-dim text-[10px] uppercase font-bold rounded">Text Generation</span>
+</div>
+<h3 class="font-headline-lg text-headline-lg mb-2">ChatGPT</h3>
+<p class="font-body-md text-body-md text-on-surface-variant mb-6">The industry standard for conversational intelligence and complex reasoning.</p>
+<a class="text-primary font-label-md flex items-center gap-2 group" href="#">
+                            Deploy Tool <span class="material-symbols-outlined group-hover:translate-x-2 transition-transform">arrow_forward</span>
+</a>
+</div>
+</div>
+<!-- Tool 2 -->
+<div class="glass-panel p-1 rounded-2xl hover:border-secondary/50 transition-colors">
+<div class="p-8 h-full bg-surface-container-highest rounded-xl">
+<div class="flex justify-between items-start mb-6">
+<div class="w-12 h-12 rounded-lg bg-secondary-container flex items-center justify-center text-white font-bold text-2xl">M</div>
+<span class="px-3 py-1 bg-secondary/10 text-secondary text-[10px] uppercase font-bold rounded">Image Synthesis</span>
+</div>
+<h3 class="font-headline-lg text-headline-lg mb-2">Midjourney</h3>
+<p class="font-body-md text-body-md text-on-surface-variant mb-6">Unrivaled aesthetic fidelity in generative visual art and cinematic concepting.</p>
+<a class="text-secondary font-label-md flex items-center gap-2 group" href="#">
+                            Deploy Tool <span class="material-symbols-outlined group-hover:translate-x-2 transition-transform">arrow_forward</span>
+</a>
+</div>
+</div>
+<!-- Tool 3 -->
+<div class="glass-panel p-1 rounded-2xl hover:border-primary-container/50 transition-colors">
+<div class="p-8 h-full bg-surface-container-highest rounded-xl">
+<div class="flex justify-between items-start mb-6">
+<div class="w-12 h-12 rounded-lg bg-primary-fixed-dim flex items-center justify-center text-on-primary-container font-bold text-2xl">G</div>
+<span class="px-3 py-1 bg-primary/10 text-primary-fixed-dim text-[10px] uppercase font-bold rounded">Code Assistant</span>
+</div>
+<h3 class="font-headline-lg text-headline-lg mb-2">GitHub Copilot</h3>
+<p class="font-body-md text-body-md text-on-surface-variant mb-6">Real-time pair programming optimized for modern software architecture.</p>
+<a class="text-primary-container font-label-md flex items-center gap-2 group" href="#">
+                            Deploy Tool <span class="material-symbols-outlined group-hover:translate-x-2 transition-transform">arrow_forward</span>
+</a>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Statistics Dashboard -->
+<section class="py-32 bg-background relative">
+<div class="max-w-container-max mx-auto px-margin-desktop">
+<div class="glass-panel p-12 rounded-3xl relative overflow-hidden border-white/5">
+<div class="absolute top-0 right-0 p-12 opacity-10">
+<span class="material-symbols-outlined text-[200px]">monitoring</span>
+</div>
+<h2 class="font-headline-xl text-headline-xl text-primary mb-12">Global Adoption Metrics</h2>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-12">
+<div class="space-y-4">
+<div class="text-label-md text-on-surface-variant uppercase tracking-widest">Market Valuation</div>
+<div class="font-display-lg text-5xl text-primary font-extrabold">$1.8T</div>
+<div class="flex items-center gap-2 text-primary-container">
+<span class="material-symbols-outlined">trending_up</span>
+<span class="font-label-sm text-label-sm">+42% YoY</span>
+</div>
+</div>
+<div class="space-y-4">
+<div class="text-label-md text-on-surface-variant uppercase tracking-widest">Enterprise Integration</div>
+<div class="font-display-lg text-5xl text-secondary font-extrabold">64%</div>
+<div class="flex items-center gap-2 text-secondary">
+<span class="material-symbols-outlined">group_add</span>
+<span class="font-label-sm text-label-sm">Active Deployment</span>
+</div>
+</div>
+<div class="space-y-4">
+<div class="text-label-md text-on-surface-variant uppercase tracking-widest">Compute Efficiency</div>
+<div class="font-display-lg text-5xl text-on-surface font-extrabold">12.4x</div>
+<div class="flex items-center gap-2 text-on-surface-variant">
+<span class="material-symbols-outlined">bolt</span>
+<span class="font-label-sm text-label-sm">v4.0 Tensor Cores</span>
+</div>
+</div>
+</div>
+<div class="mt-20 h-64 w-full relative">
+<div class="absolute inset-0 flex items-end gap-2 px-4">
+<div class="flex-1 bg-primary/20 h-24 rounded-t-lg animate-pulse" style="animation-delay: 0.1s"></div>
+<div class="flex-1 bg-primary/30 h-40 rounded-t-lg animate-pulse" style="animation-delay: 0.3s"></div>
+<div class="flex-1 bg-primary/40 h-32 rounded-t-lg animate-pulse" style="animation-delay: 0.5s"></div>
+<div class="flex-1 bg-primary/50 h-56 rounded-t-lg animate-pulse" style="animation-delay: 0.2s"></div>
+<div class="flex-1 bg-primary/60 h-48 rounded-t-lg animate-pulse" style="animation-delay: 0.4s"></div>
+<div class="flex-1 bg-primary/40 h-64 rounded-t-lg animate-pulse" style="animation-delay: 0.6s"></div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Client Request Form -->
+<section class="py-32 bg-surface-container-lowest" id="contact">
+<div class="max-w-container-max mx-auto px-margin-desktop">
+<div class="max-w-4xl mx-auto glass-panel p-16 rounded-3xl border-t border-t-primary/30 shadow-2xl relative">
+<div class="absolute -top-12 left-1/2 -translate-x-1/2 w-24 h-24 bg-surface-container rounded-full flex items-center justify-center border border-primary/30 shadow-[0_0_20px_rgba(0,242,255,0.2)]">
+<span class="material-symbols-outlined text-4xl text-primary">hub</span>
+</div>
+<div class="text-center mb-16">
+<h2 class="font-headline-xl text-headline-xl text-on-surface mb-4">Architect Your Solution</h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant">Submit your requirements for custom AI development and architectural consultation.</p>
+</div>
+<form class="space-y-10">
+<div class="grid md:grid-cols-2 gap-10">
+<div class="relative group">
+<input class="w-full bg-transparent border-0 border-b border-outline/30 focus:ring-0 focus:border-primary py-4 px-0 font-body-lg text-on-surface placeholder:text-transparent peer transition-all" id="name" type="text"/>
+<label class="absolute left-0 top-4 font-label-md text-label-md text-on-surface-variant/50 pointer-events-none transition-all peer-focus:-top-6 peer-focus:text-primary peer-focus:text-xs peer-[:not(:placeholder-shown)]:-top-6 peer-[:not(:placeholder-shown)]:text-primary peer-[:not(:placeholder-shown)]:text-xs" for="name">Identified Operator Name</label>
+</div>
+<div class="relative group">
+<input class="w-full bg-transparent border-0 border-b border-outline/30 focus:ring-0 focus:border-primary py-4 px-0 font-body-lg text-on-surface placeholder:text-transparent peer transition-all" id="email" type="email"/>
+<label class="absolute left-0 top-4 font-label-md text-label-md text-on-surface-variant/50 pointer-events-none transition-all peer-focus:-top-6 peer-focus:text-primary peer-focus:text-xs peer-[:not(:placeholder-shown)]:-top-6 peer-[:not(:placeholder-shown)]:text-primary peer-[:not(:placeholder-shown)]:text-xs" for="email">Communication Protocol (Email)</label>
+</div>
+</div>
+<div class="relative group">
+<select class="w-full bg-transparent border-0 border-b border-outline/30 focus:ring-0 focus:border-primary py-4 px-0 font-body-lg text-on-surface appearance-none transition-all">
+<option class="bg-surface">Select Engagement Level</option>
+<option class="bg-surface">Generative Engine Build</option>
+<option class="bg-surface">Neural Architecture Audit</option>
+<option class="bg-surface">Quantum Infrastructure Consultation</option>
+</select>
+</div>
+<div class="relative group">
+<textarea class="w-full bg-transparent border-0 border-b border-outline/30 focus:ring-0 focus:border-primary py-4 px-0 font-body-lg text-on-surface placeholder:text-transparent peer transition-all" id="message" rows="4"></textarea>
+<label class="absolute left-0 top-4 font-label-md text-label-md text-on-surface-variant/50 pointer-events-none transition-all peer-focus:-top-6 peer-focus:text-primary peer-focus:text-xs peer-[:not(:placeholder-shown)]:-top-6 peer-[:not(:placeholder-shown)]:text-primary peer-[:not(:placeholder-shown)]:text-xs" for="message">Project Manifest Details</label>
+</div>
+<div class="text-center">
+<button class="btn-primary px-16 py-5 rounded-lg font-label-md text-label-md font-bold uppercase tracking-widest text-on-primary" type="submit">
+                            Initialize Request
+                        </button>
+</div>
+</form>
+</div>
+</div>
+</section>
+<!-- Footer -->
+<footer class="bg-surface border-t border-primary/30">
+<div class="flex flex-col gap-12 py-20 px-margin-desktop max-w-container-max mx-auto">
+<div class="grid grid-cols-1 lg:grid-cols-4 gap-12">
+<div class="col-span-1 lg:col-span-2">
+<div class="font-headline-lg-mobile text-headline-lg-mobile font-bold text-on-surface mb-6">
+                        Vivek Chetan
+                    </div>
+<p class="font-body-md text-body-md text-on-surface-variant max-w-sm mb-8">
+                        The nexus of human ambition and synthetic intelligence. Engineering a future defined by precision and exponential growth.
+                    </p>
+<div class="flex gap-6">
+<a class="w-10 h-10 glass-panel rounded-full flex items-center justify-center hover:text-primary transition-all" href="#">
+<i class="material-symbols-outlined text-lg">share</i>
+</a>
+<a class="w-10 h-10 glass-panel rounded-full flex items-center justify-center hover:text-primary transition-all" href="#">
+<i class="material-symbols-outlined text-lg">alternate_email</i>
+</a>
+<a class="w-10 h-10 glass-panel rounded-full flex items-center justify-center hover:text-primary transition-all" href="#">
+<i class="material-symbols-outlined text-lg">terminal</i>
+</a>
+</div>
+</div>
+<div>
+<h4 class="font-label-md text-label-md text-primary mb-6 uppercase tracking-widest">Navigation</h4>
+<ul class="space-y-4 font-body-md text-body-md text-on-surface-variant">
+<li><a class="hover:text-secondary-container transition-colors" href="#">AI Technologies</a></li>
+<li><a class="hover:text-secondary-container transition-colors" href="#">Tools Library</a></li>
+<li><a class="hover:text-secondary-container transition-colors" href="#">Learning Hub</a></li>
+<li><a class="hover:text-secondary-container transition-colors" href="#">Neural News</a></li>
+</ul>
+</div>
+<div>
+<h4 class="font-label-md text-label-md text-primary mb-6 uppercase tracking-widest">Direct Channel</h4>
+<div class="space-y-4 font-body-md text-body-md text-on-surface-variant">
+<p class="text-primary font-bold">chvivekchetan@gmail.com</p>
+<p>Silicon Valley Ecosystem</p>
+<p>V-2026 Proto-City</p>
+</div>
+</div>
+</div>
+<div class="pt-12 border-t border-white/10 flex flex-col md:flex-row justify-between items-center gap-6">
+<div class="font-label-sm text-label-sm text-on-surface-variant">
+                    © 2026 Vivek Chetan — Future of AI
+                </div>
+<div class="flex gap-8 font-label-sm text-label-sm text-on-surface-variant">
+<a class="hover:text-primary transition-colors" href="#">Privacy Paradigm</a>
+<a class="hover:text-primary transition-colors" href="#">Terms of Synthesis</a>
+<a class="hover:text-primary transition-colors" href="#">Cookie Data</a>
+</div>
+</div>
+</div>
+</footer>
+<script>
+        // Smooth scroll implementation
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+
+        // Mouse follow glow effect
+        document.addEventListener('mousemove', (e) => {
+            const cards = document.querySelectorAll('.glass-panel');
+            cards.forEach(card => {
+                const rect = card.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+                
+                if (x > 0 && x < rect.width && y > 0 && y < rect.height) {
+                    card.style.setProperty('--mouse-x', `${x}px`);
+                    card.style.setProperty('--mouse-y', `${y}px`);
+                    card.style.borderColor = 'rgba(0, 242, 255, 0.4)';
+                } else {
+                    card.style.borderColor = 'rgba(255, 255, 255, 0.1)';
+                }
+            });
+        });
+
+        // Intersection observer for fade-in animations
+        const observerOptions = {
+            threshold: 0.1
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('opacity-100', 'translate-y-0');
+                    entry.target.classList.remove('opacity-0', 'translate-y-10');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('section').forEach(section => {
+            section.classList.add('transition-all', 'duration-1000', 'opacity-0', 'translate-y-10');
+            observer.observe(section);
+        });
+    </script>
+</body></html>

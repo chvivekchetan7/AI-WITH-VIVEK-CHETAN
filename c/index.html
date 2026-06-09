@@ -1,0 +1,1669 @@
+<!-- REDIRECTING / COPY FOR ROOT ACCESSIBILITY -->
+<!-- Please refer to the file under vivek_chetan_future_of_ai/index.html for the core page logic -->
+<!-- Writing complete content directly below for easy root browsing -->
+<!DOCTYPE html>
+<html class="dark" lang="en">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>Vivek Chetan — Premium AI Architect</title>
+    <!-- Tailwind CSS with Forms and Container Queries -->
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;600;700;800&family=Space+Mono:wght@400;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+    <!-- Chart.js for Dynamic Dashboard Charts -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <!-- Custom Tailwind Configuration -->
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        cyber: {
+                            dark: "#0b0813",
+                            darker: "#050308",
+                            light: "#f8fafc",
+                            lighter: "#ffffff",
+                            cyan: "#00f2ff",
+                            purple: "#b600f8",
+                            pink: "#ff007f",
+                            blue: "#0066ff"
+                        },
+                        "primary-fixed-dim": "#00dbe7",
+                        "on-surface": "#e5e2e3",
+                        "surface": "#131314",
+                        "primary-container": "#00f2ff",
+                        "secondary-container": "#b600f8",
+                        "on-surface-variant": "#b9cacb",
+                        "primary": "#e1fdff",
+                        "secondary": "#ebb2ff",
+                        "background": "#131314"
+                    },
+                    fontFamily: {
+                        sora: ["Sora", "sans-serif"],
+                        mono: ["Space Mono", "monospace"],
+                        inter: ["Inter", "sans-serif"]
+                    },
+                    animation: {
+                        'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                        'float': 'float 6s ease-in-out infinite',
+                        'glow': 'glow 2s ease-in-out infinite'
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0px)' },
+                            '50%': { transform: 'translateY(-15px)' }
+                        },
+                        glow: {
+                            '0%, 100%': { opacity: '0.6', filter: 'drop-shadow(0 0 10px rgba(0, 242, 255, 0.4))' },
+                            '50%': { opacity: '1', filter: 'drop-shadow(0 0 25px rgba(0, 242, 255, 0.8))' }
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Vanilla CSS for Custom Animations and Glow Elements -->
+    <style>
+        :root {
+            --glow-color-1: rgba(0, 242, 255, 0.15);
+            --glow-color-2: rgba(182, 0, 248, 0.15);
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            scroll-behavior: smooth;
+            background-color: #0b0813;
+            transition: background-color 0.5s ease, color 0.5s ease;
+        }
+
+        /* Glassmorphism Styles */
+        .glass-panel {
+            background: rgba(15, 12, 28, 0.7);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .dark .glass-panel:hover {
+            border-color: rgba(0, 242, 255, 0.3);
+            box-shadow: 0 0 25px rgba(0, 242, 255, 0.1);
+        }
+
+        .light .glass-panel {
+            background: rgba(255, 255, 255, 0.85);
+            border: 1px solid rgba(0, 0, 0, 0.05);
+            box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.08);
+        }
+
+        .light .glass-panel:hover {
+            border-color: rgba(182, 0, 248, 0.3);
+            box-shadow: 0 0 25px rgba(182, 0, 248, 0.08);
+        }
+
+        /* Hologram Styling */
+        .hologram-card {
+            transform-style: preserve-3d;
+            perspective: 1000px;
+            transition: transform 0.5s ease;
+        }
+
+        .hologram-card:hover {
+            transform: translateY(-5px) rotateX(4deg) rotateY(-4deg);
+        }
+
+        /* Neon & Glow Text */
+        .neon-text-cyan {
+            text-shadow: 0 0 10px rgba(0, 242, 255, 0.6), 0 0 20px rgba(0, 242, 255, 0.2);
+        }
+
+        .neon-text-purple {
+            text-shadow: 0 0 10px rgba(182, 0, 248, 0.6), 0 0 20px rgba(182, 0, 248, 0.2);
+        }
+
+        .neon-gradient-text {
+            background: linear-gradient(135deg, #00f2ff 0%, #b600f8 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .btn-cyber {
+            background: linear-gradient(135deg, #00f2ff 0%, #b600f8 100%);
+            position: relative;
+            z-index: 1;
+            transition: all 0.3s ease;
+            overflow: hidden;
+        }
+
+        .btn-cyber::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: linear-gradient(135deg, #b600f8 0%, #00f2ff 100%);
+            z-index: -1;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .btn-cyber:hover::before {
+            opacity: 1;
+        }
+
+        .btn-cyber:hover {
+            box-shadow: 0 0 25px rgba(0, 242, 255, 0.6);
+            transform: translateY(-2px);
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #050308;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: rgba(0, 242, 255, 0.3);
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: rgba(0, 242, 255, 0.6);
+        }
+
+        /* Interactive Cursor Glow */
+        #cursor-glow {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(0, 242, 255, 0.08) 0%, rgba(182, 0, 248, 0.03) 50%, transparent 100%);
+            border-radius: 50%;
+            pointer-events: none;
+            transform: translate(-50%, -50%);
+            z-index: 9;
+            transition: width 0.3s ease, height 0.3s ease;
+            mix-blend-mode: screen;
+        }
+
+        /* Scanline Overlay Effect */
+        .scanlines {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: linear-gradient(
+                rgba(18, 16, 16, 0) 50%, 
+                rgba(0, 0, 0, 0.25) 50%
+            ), linear-gradient(
+                90deg,
+                rgba(255, 0, 0, 0.06),
+                rgba(0, 255, 0, 0.02),
+                rgba(0, 0, 255, 0.06)
+            );
+            background-size: 100% 4px, 6px 100%;
+            z-index: 99;
+            pointer-events: none;
+            opacity: 0.35;
+        }
+
+        /* Boot Screen overlay */
+        #boot-screen {
+            position: fixed;
+            inset: 0;
+            background-color: #050308;
+            z-index: 9999;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Space Mono', monospace;
+            color: #00f2ff;
+            transition: opacity 0.8s cubic-bezier(0.77, 0, 0.175, 1), visibility 0.8s;
+        }
+
+        .boot-console-line {
+            opacity: 0;
+            transform: translateY(10px);
+            animation: bootFadeIn 0.3s forwards;
+        }
+
+        @keyframes bootFadeIn {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Hide Scrollbar during boot */
+        body.booting {
+            overflow: hidden;
+        }
+
+        /* Glitch text effect */
+        .glitch-text {
+            position: relative;
+        }
+        .glitch-text::before, .glitch-text::after {
+            content: attr(data-text);
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: #0b0813;
+        }
+        .glitch-text::before {
+            left: 2px;
+            text-shadow: -1px 0 #ff007f;
+            clip: rect(44px, 450px, 56px, 0);
+            animation: glitch-anim 5s infinite linear alternate-reverse;
+        }
+        .glitch-text::after {
+            left: -2px;
+            text-shadow: -1px 0 #00f2ff;
+            clip: rect(85px, 450px, 140px, 0);
+            animation: glitch-anim2 5s infinite linear alternate-reverse;
+        }
+
+        @keyframes glitch-anim {
+            0% { clip: rect(15px, 9999px, 66px, 0); }
+            10% { clip: rect(85px, 9999px, 5px, 0); }
+            20% { clip: rect(3px, 9999px, 85px, 0); }
+            30% { clip: rect(115px, 9999px, 55px, 0); }
+            40% { clip: rect(45px, 9999px, 95px, 0); }
+            50% { clip: rect(75px, 9999px, 115px, 0); }
+            60% { clip: rect(15px, 9999px, 35px, 0); }
+            70% { clip: rect(125px, 9999px, 85px, 0); }
+            80% { clip: rect(55px, 9999px, 65px, 0); }
+            90% { clip: rect(95px, 9999px, 125px, 0); }
+            100% { clip: rect(25px, 9999px, 45px, 0); }
+        }
+
+        @keyframes glitch-anim2 {
+            0% { clip: rect(125px, 9999px, 15px, 0); }
+            10% { clip: rect(35px, 9999px, 85px, 0); }
+            20% { clip: rect(95px, 9999px, 45px, 0); }
+            30% { clip: rect(15px, 9999px, 125px, 0); }
+            40% { clip: rect(75px, 9999px, 55px, 0); }
+            50% { clip: rect(115px, 9999px, 95px, 0); }
+            60% { clip: rect(55px, 9999px, 15px, 0); }
+            70% { clip: rect(45px, 9999px, 75px, 0); }
+            80% { clip: rect(85px, 9999px, 115px, 0); }
+            90% { clip: rect(15px, 9999px, 35px, 0); }
+            100% { clip: rect(105px, 9999px, 55px, 0); }
+        }
+    </style>
+</head>
+<body class="booting text-slate-200 overflow-x-hidden selection:bg-cyber-cyan selection:text-cyber-dark">
+
+    <!-- 1. BOOT SCREEN OVERLAY -->
+    <div id="boot-screen">
+        <div class="w-full max-w-lg px-6 flex flex-col gap-4">
+            <div class="text-2xl font-bold flex items-center gap-2 mb-4">
+                <span class="material-symbols-outlined animate-spin text-3xl">sync_saved_locally</span>
+                <span>SYSTEM ARCHITECTURE BOOT</span>
+            </div>
+            <div id="boot-console" class="text-xs space-y-2 border border-cyber-cyan/30 bg-cyber-darker p-4 rounded h-64 overflow-y-auto font-mono scrollbar-thin">
+                <!-- Lines injected dynamically by JS -->
+            </div>
+            <div class="w-full bg-cyber-darker border border-cyber-cyan/20 h-4 rounded-full overflow-hidden relative">
+                <div id="boot-progress-bar" class="h-full bg-gradient-to-r from-cyber-cyan to-cyber-purple w-0 transition-all duration-100 ease-out shadow-[0_0_10px_#00f2ff]"></div>
+            </div>
+            <div class="flex justify-between items-center text-xs">
+                <span>OPERATOR: VIVEK CHETAN</span>
+                <span id="boot-percent">0%</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Interactive Cursor Glow Layer -->
+    <div id="cursor-glow" class="hidden md:block"></div>
+
+    <!-- Scanline Filter Layer for Cyberpunk Ambience -->
+    <div class="scanlines"></div>
+
+    <!-- Particles Background Canvas -->
+    <canvas id="particles-canvas" class="fixed inset-0 w-full h-full pointer-events-none z-10 opacity-30"></canvas>
+
+    <!-- 2. NAVIGATION BAR -->
+    <nav class="fixed top-0 w-full z-50 bg-cyber-dark/50 backdrop-blur-xl border-b border-white/5 transition-all duration-300">
+        <div class="flex justify-between items-center max-w-7xl mx-auto px-6 h-20">
+            <!-- Logo with Cyber Glow -->
+            <a href="#" class="font-sora text-xl md:text-2xl font-extrabold neon-gradient-text tracking-tight flex items-center gap-2">
+                <span class="material-symbols-outlined text-cyber-cyan animate-pulse">grain</span>
+                <span>Vivek Chetan</span>
+            </a>
+
+            <!-- Desk Nav -->
+            <div class="hidden lg:flex gap-8 items-center">
+                <a class="font-mono text-xs text-cyber-cyan relative hover:text-white transition-all duration-300" href="#about">01. ABOUT AI</a>
+                <a class="font-mono text-xs text-slate-400 hover:text-cyber-cyan transition-all duration-300" href="#tech">02. TECHNOLOGIES</a>
+                <a class="font-mono text-xs text-slate-400 hover:text-cyber-cyan transition-all duration-300" href="#tools">03. TOOLS</a>
+                <a class="font-mono text-xs text-slate-400 hover:text-cyber-cyan transition-all duration-300" href="#learning">04. EDUCATION</a>
+                <a class="font-mono text-xs text-slate-400 hover:text-cyber-cyan transition-all duration-300" href="#metrics">05. METRICS</a>
+                <a class="font-mono text-xs text-slate-400 hover:text-cyber-cyan transition-all duration-300" href="#form">06. REQUEST</a>
+                <a class="font-mono text-xs text-slate-400 hover:text-cyber-cyan transition-all duration-300" href="#contact">07. CONTACT</a>
+            </div>
+
+            <!-- Right Controls: LightMode Toggle & Mobile Menu -->
+            <div class="flex items-center gap-4">
+                <button id="theme-toggle" class="w-10 h-10 rounded-full glass-panel flex items-center justify-center text-cyber-cyan hover:text-cyber-purple transition-all duration-300">
+                    <span id="theme-toggle-icon" class="material-symbols-outlined">light_mode</span>
+                </button>
+                <button id="mobile-menu-btn" class="lg:hidden w-10 h-10 rounded-full glass-panel flex items-center justify-center text-slate-200">
+                    <span class="material-symbols-outlined">menu</span>
+                </button>
+            </div>
+        </div>
+        <!-- Mobile Navigation Menu -->
+        <div id="mobile-menu" class="hidden lg:hidden w-full bg-cyber-dark border-b border-cyber-cyan/20 px-6 py-6 space-y-4 font-mono text-sm">
+            <a class="block py-2 text-cyber-cyan" href="#about" onclick="toggleMobileMenu()">01. ABOUT AI</a>
+            <a class="block py-2 text-slate-400 hover:text-cyber-cyan" href="#tech" onclick="toggleMobileMenu()">02. TECHNOLOGIES</a>
+            <a class="block py-2 text-slate-400 hover:text-cyber-cyan" href="#tools" onclick="toggleMobileMenu()">03. TOOLS</a>
+            <a class="block py-2 text-slate-400 hover:text-cyber-cyan" href="#learning" onclick="toggleMobileMenu()">04. EDUCATION</a>
+            <a class="block py-2 text-slate-400 hover:text-cyber-cyan" href="#metrics" onclick="toggleMobileMenu()">05. METRICS</a>
+            <a class="block py-2 text-slate-400 hover:text-cyber-cyan" href="#form" onclick="toggleMobileMenu()">06. REQUEST</a>
+            <a class="block py-2 text-slate-400 hover:text-cyber-cyan" href="#contact" onclick="toggleMobileMenu()">07. CONTACT</a>
+        </div>
+    </nav>
+
+    <!-- 3. HERO SECTION -->
+    <header class="relative min-h-screen flex items-center justify-center pt-24 overflow-hidden">
+        <!-- WebGL canvas behind hero elements -->
+        <div class="absolute inset-0 w-full h-full z-0 opacity-40 mix-blend-screen">
+            <canvas id="shader-canvas-hero" class="w-full h-full block"></canvas>
+        </div>
+
+        <div class="relative z-20 max-w-5xl mx-auto px-6 text-center pt-12">
+            <!-- Mini Tag -->
+            <div class="mb-6 inline-block px-4 py-1 border border-cyber-cyan/30 rounded-full bg-cyber-cyan/5 backdrop-blur-md animate-pulse">
+                <span class="font-mono text-xs text-cyber-cyan uppercase tracking-widest">Sentient Architecture 3.0</span>
+            </div>
+            
+            <!-- Hero Header -->
+            <h1 class="font-sora text-4xl sm:text-5xl md:text-7xl font-extrabold tracking-tight mb-8 leading-tight text-white">
+                <span class="glitch-text block" data-text="The Future of AI">The Future of AI</span>
+                <span class="neon-gradient-text block">Engineered with Precision</span>
+            </h1>
+
+            <p class="font-inter text-base sm:text-lg md:text-xl text-slate-400 max-w-2xl mx-auto mb-12 font-light">
+                High-fidelity neural network interfaces, production-grade AGI engineering, and autonomous ecosystem integration. Architecting the next century of digital cognition.
+            </p>
+
+            <!-- Action Buttons -->
+            <div class="flex flex-col sm:flex-row gap-6 justify-center items-center">
+                <a class="btn-cyber px-8 py-4 rounded-lg font-mono text-xs text-cyber-dark font-bold uppercase tracking-wider w-full sm:w-auto text-center" href="#form">
+                    Initialize Request
+                </a>
+                <a class="glass-panel px-8 py-4 rounded-lg font-mono text-xs text-cyber-cyan border border-cyber-cyan/20 w-full sm:w-auto text-center hover:bg-cyber-cyan/5 transition-all" href="#tools">
+                    Deploy AI Tools
+                </a>
+            </div>
+        </div>
+
+        <!-- Floating Holographic Cards (Hidden on mobile) -->
+        <div class="hidden lg:block absolute bottom-12 left-12 z-20 animate-float">
+            <div class="glass-panel p-6 w-64 rounded-xl border-l-4 border-cyber-cyan hologram-card">
+                <div class="font-mono text-2xs text-slate-400 mb-2">NEURAL NETWORK LATENCY</div>
+                <div class="font-sora text-3xl text-cyber-cyan font-bold">1.8ms</div>
+                <div class="w-full h-1 bg-cyber-dark/40 mt-4 relative overflow-hidden rounded-full">
+                    <div class="absolute h-full bg-cyber-cyan w-4/5 animate-pulse"></div>
+                </div>
+                <div class="font-mono text-3xs text-cyber-cyan/70 mt-2">DOCKER NODE: VC-AGI-09</div>
+            </div>
+        </div>
+
+        <div class="hidden lg:block absolute bottom-24 right-12 z-20 animate-float" style="animation-delay: 2s">
+            <div class="glass-panel p-6 w-64 rounded-xl border-r-4 border-cyber-purple hologram-card">
+                <div class="font-mono text-2xs text-slate-400 mb-2">AGI PROGRESSION RATE</div>
+                <div class="flex items-end gap-2">
+                    <div class="font-sora text-3xl text-cyber-purple font-bold">92.4%</div>
+                    <div class="font-mono text-3xs text-cyber-purple mb-1 animate-pulse">OPTIMIZED</div>
+                </div>
+                <div class="mt-4 flex gap-1 h-8 items-end">
+                    <div class="w-3 bg-cyber-purple/10 h-3 rounded-sm"></div>
+                    <div class="w-3 bg-cyber-purple/30 h-5 rounded-sm"></div>
+                    <div class="w-3 bg-cyber-purple/60 h-7 rounded-sm"></div>
+                    <div class="w-3 bg-cyber-purple h-8 rounded-sm animate-bounce"></div>
+                    <div class="w-3 bg-cyber-purple/40 h-4 rounded-sm"></div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- 4. ABOUT AI SECTION -->
+    <section class="py-24 relative overflow-hidden bg-cyber-darker/60" id="about">
+        <div class="absolute top-0 left-1/4 w-96 h-96 bg-cyber-cyan/5 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="max-w-7xl mx-auto px-6 grid md:grid-cols-2 gap-16 items-center">
+            
+            <!-- Left Grid Panel Graphic -->
+            <div class="relative group">
+                <div class="absolute -inset-4 bg-cyber-cyan/10 blur-3xl opacity-30 group-hover:opacity-60 transition-opacity duration-700"></div>
+                <div class="glass-panel aspect-square rounded-2xl overflow-hidden relative border border-white/5 shadow-2xl">
+                    <div class="absolute inset-0 bg-gradient-to-t from-cyber-dark/80 via-transparent to-transparent z-10"></div>
+                    <!-- Cyber Circuit Board Overlay Pattern -->
+                    <div class="absolute inset-0 opacity-15 bg-[radial-gradient(#00f2ff_1px,transparent_1px)] [background-size:16px_16px] pointer-events-none"></div>
+                    <!-- Generative futuristic AI image -->
+                    <img class="w-full h-full object-cover mix-blend-luminosity hover:mix-blend-normal transition-all duration-700 scale-105 group-hover:scale-100" 
+                         alt="Cybernetic processor core, macro high-tech silicon" 
+                         src="https://images.unsplash.com/photo-1620712943543-bcc4688e7485?auto=format&fit=crop&q=80&w=800"/>
+                    <div class="absolute bottom-6 left-6 z-20 font-mono text-2xs text-cyber-cyan bg-cyber-darker/70 px-3 py-1.5 rounded border border-cyber-cyan/25 backdrop-blur-md">
+                        SYS CORE: VC-INTELLIGENCE-NODE-9
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Content Panel -->
+            <div>
+                <h2 class="font-sora text-3xl sm:text-5xl font-extrabold tracking-tight mb-8 text-white">
+                    Deciphering Universal <br/>
+                    <span class="neon-gradient-text">Cognitive Intelligence</span>
+                </h2>
+                
+                <p class="font-inter text-slate-400 mb-10 leading-relaxed font-light">
+                    Vivek Chetan engineers algorithms that bridge the void between raw computing potential and sentient user-facing application layers. Adapting complex statistics into beautiful interfaces.
+                </p>
+
+                <div class="space-y-6">
+                    <div class="p-6 glass-panel rounded-xl border-l-4 border-cyber-cyan relative overflow-hidden group">
+                        <h3 class="font-sora text-lg font-bold text-white mb-2 flex items-center gap-2">
+                            <span class="material-symbols-outlined text-cyber-cyan">schema</span>
+                            <span>Adaptive Machine Learning</span>
+                        </h3>
+                        <p class="font-inter text-sm text-slate-400">
+                            Dynamic systems designed to ingest complex metrics, adjusting model parameters on-the-fly to adapt to immediate network fluctuations.
+                        </p>
+                    </div>
+
+                    <div class="p-6 glass-panel rounded-xl border-l-4 border-cyber-purple relative overflow-hidden group">
+                        <h3 class="font-sora text-lg font-bold text-white mb-2 flex items-center gap-2">
+                            <span class="material-symbols-outlined text-cyber-purple">psychology_alt</span>
+                            <span>Deep Neural Synthesis</span>
+                        </h3>
+                        <p class="font-inter text-sm text-slate-400">
+                            Layered neural network models configured to synthesize assets, translate protocols, and emulate conversational intelligence.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. ADVANCED AI TECHNOLOGIES -->
+    <section class="py-24 bg-cyber-dark" id="tech">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="font-sora text-3xl sm:text-5xl font-extrabold text-white mb-4">
+                    Technological <span class="neon-gradient-text">Frontier</span>
+                </h2>
+                <p class="font-mono text-xs text-cyber-cyan tracking-wider">CORE PARADIGMS DEPLOYED</p>
+                <div class="h-0.5 w-24 bg-gradient-to-r from-cyber-cyan to-cyber-purple mx-auto mt-4"></div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+                <!-- Card 1 -->
+                <div class="glass-panel p-8 rounded-2xl group hover:-translate-y-2 relative overflow-hidden">
+                    <div class="absolute top-0 right-0 w-24 h-24 bg-cyber-cyan/5 rounded-bl-full pointer-events-none"></div>
+                    <span class="material-symbols-outlined text-4xl text-cyber-cyan mb-6 block group-hover:scale-110 transition-transform">neurology</span>
+                    <h3 class="font-sora text-xl font-bold text-white mb-4">Generative AI</h3>
+                    <p class="font-inter text-sm text-slate-400">Architecting systems capable of generating multidimensional digital assets, codes, and interface layouts in milliseconds.</p>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="glass-panel p-8 rounded-2xl group hover:-translate-y-2 border-cyber-purple/20 relative overflow-hidden" style="transition-delay: 50ms">
+                    <div class="absolute top-0 right-0 w-24 h-24 bg-cyber-purple/5 rounded-bl-full pointer-events-none"></div>
+                    <span class="material-symbols-outlined text-4xl text-cyber-purple mb-6 block group-hover:scale-110 transition-transform">visibility</span>
+                    <h3 class="font-sora text-xl font-bold text-white mb-4">Computer Vision</h3>
+                    <p class="font-inter text-sm text-slate-400">Integrating multi-layered sensory pipelines that enable machine systems to scan, segment, and understand raw visual matrices.</p>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="glass-panel p-8 rounded-2xl group hover:-translate-y-2 relative overflow-hidden" style="transition-delay: 100ms">
+                    <div class="absolute top-0 right-0 w-24 h-24 bg-cyber-cyan/5 rounded-bl-full pointer-events-none"></div>
+                    <span class="material-symbols-outlined text-4xl text-cyber-cyan mb-6 block group-hover:scale-110 transition-transform">terminal</span>
+                    <h3 class="font-sora text-xl font-bold text-white mb-4">NLP Systems</h3>
+                    <p class="font-inter text-sm text-slate-400">Bridging human linguistic expressions with operational databases using contextual semantic understanding pipelines.</p>
+                </div>
+
+                <!-- Card 4 -->
+                <div class="glass-panel p-8 rounded-2xl group hover:-translate-y-2 relative overflow-hidden" style="transition-delay: 150ms">
+                    <div class="absolute top-0 right-0 w-24 h-24 bg-cyber-purple/5 rounded-bl-full pointer-events-none"></div>
+                    <span class="material-symbols-outlined text-4xl text-cyber-purple mb-6 block group-hover:scale-110 transition-transform">precision_manufacturing</span>
+                    <h3 class="font-sora text-xl font-bold text-white mb-4">AI Robotics</h3>
+                    <p class="font-inter text-sm text-slate-400">Structuring cognitive control units that allow physical robotics systems to safely navigate complex physical topographies.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 6. AI TOOLS SHOWCASE -->
+    <section class="py-24 bg-cyber-darker/60" id="tools">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="flex flex-col lg:flex-row justify-between items-end mb-16 gap-8">
+                <div>
+                    <h2 class="font-sora text-3xl sm:text-5xl font-extrabold text-white mb-4">
+                        Neural <span class="neon-gradient-text">Utility Hub</span>
+                    </h2>
+                    <p class="font-inter text-slate-400">High-efficiency utility stacks configured for immediate deployment.</p>
+                </div>
+                <!-- Interactive Tabs -->
+                <div class="flex gap-2 bg-cyber-dark/80 p-1.5 rounded-lg border border-white/5">
+                    <button onclick="switchTab('all')" class="tab-btn active px-6 py-2 rounded-md font-mono text-xs text-cyber-cyan hover:text-white transition-all bg-cyber-cyan/10">ALL</button>
+                    <button onclick="switchTab('text')" class="tab-btn px-6 py-2 rounded-md font-mono text-xs text-slate-400 hover:text-cyber-cyan transition-all">TEXT</button>
+                    <button onclick="switchTab('visual')" class="tab-btn px-6 py-2 rounded-md font-mono text-xs text-slate-400 hover:text-cyber-cyan transition-all">VISUAL</button>
+                    <button onclick="switchTab('code')" class="tab-btn px-6 py-2 rounded-md font-mono text-xs text-slate-400 hover:text-cyber-cyan transition-all">CODE</button>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8" id="tools-grid">
+                <!-- ChatGPT -->
+                <div class="glass-panel p-1 rounded-2xl tool-card border-cyber-cyan/20 group hover:border-cyber-cyan/50" data-cat="text">
+                    <div class="p-8 h-full bg-cyber-dark/80 rounded-xl flex flex-col justify-between">
+                        <div>
+                            <div class="flex justify-between items-start mb-6">
+                                <div class="w-12 h-12 rounded-lg bg-cyber-cyan/10 flex items-center justify-center text-cyber-cyan font-bold text-2xl border border-cyber-cyan/35">C</div>
+                                <span class="px-3 py-1 bg-cyber-cyan/10 text-cyber-cyan text-[10px] uppercase font-mono tracking-wider rounded border border-cyber-cyan/20">TEXT ENGINE</span>
+                            </div>
+                            <h3 class="font-sora text-xl font-bold text-white mb-2">ChatGPT Integration</h3>
+                            <p class="font-inter text-sm text-slate-400 mb-6">Connecting advanced conversational API logic to automate support channels and database indexing workflows.</p>
+                        </div>
+                        <a class="text-cyber-cyan font-mono text-xs flex items-center gap-2 group-hover:translate-x-2 transition-transform duration-300" href="#form">
+                            Deploy Node <span class="material-symbols-outlined text-sm">arrow_forward</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Midjourney -->
+                <div class="glass-panel p-1 rounded-2xl tool-card border-cyber-purple/20 group hover:border-cyber-purple/50" data-cat="visual">
+                    <div class="p-8 h-full bg-cyber-dark/80 rounded-xl flex flex-col justify-between">
+                        <div>
+                            <div class="flex justify-between items-start mb-6">
+                                <div class="w-12 h-12 rounded-lg bg-cyber-purple/10 flex items-center justify-center text-cyber-purple font-bold text-2xl border border-cyber-purple/35">M</div>
+                                <span class="px-3 py-1 bg-cyber-purple/10 text-cyber-purple text-[10px] uppercase font-mono tracking-wider rounded border border-cyber-purple/20">VISUAL SYNTH</span>
+                            </div>
+                            <h3 class="font-sora text-xl font-bold text-white mb-2">Midjourney Pipeline</h3>
+                            <p class="font-inter text-sm text-slate-400 mb-6">Custom visual pipelines for game designing, promotional materials, and UI/UX theme styling generation.</p>
+                        </div>
+                        <a class="text-cyber-purple font-mono text-xs flex items-center gap-2 group-hover:translate-x-2 transition-transform duration-300" href="#form">
+                            Deploy Node <span class="material-symbols-outlined text-sm">arrow_forward</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- GitHub Copilot -->
+                <div class="glass-panel p-1 rounded-2xl tool-card border-cyber-cyan/20 group hover:border-cyber-cyan/50" data-cat="code">
+                    <div class="p-8 h-full bg-cyber-dark/80 rounded-xl flex flex-col justify-between">
+                        <div>
+                            <div class="flex justify-between items-start mb-6">
+                                <div class="w-12 h-12 rounded-lg bg-cyber-cyan/10 flex items-center justify-center text-cyber-cyan font-bold text-2xl border border-cyber-cyan/35">G</div>
+                                <span class="px-3 py-1 bg-cyber-cyan/10 text-cyber-cyan text-[10px] uppercase font-mono tracking-wider rounded border border-cyber-cyan/20">DEV AGENT</span>
+                            </div>
+                            <h3 class="font-sora text-xl font-bold text-white mb-2">Copilot Automation</h3>
+                            <p class="font-inter text-sm text-slate-400 mb-6">Deploying custom workspace AI compilers that auto-document, test, and write structural codebase elements.</p>
+                        </div>
+                        <a class="text-cyber-cyan font-mono text-xs flex items-center gap-2 group-hover:translate-x-2 transition-transform duration-300" href="#form">
+                            Deploy Node <span class="material-symbols-outlined text-sm">arrow_forward</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 7. AI LEARNING HUB (NEW) -->
+    <section class="py-24 bg-cyber-dark" id="learning">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="font-sora text-3xl sm:text-5xl font-extrabold text-white mb-4">
+                    AI <span class="neon-gradient-text">Learning Hub</span>
+                </h2>
+                <p class="font-mono text-xs text-cyber-purple tracking-wider">UPGRADE YOUR COGNITIVE CAPACITY</p>
+                <div class="h-0.5 w-24 bg-gradient-to-r from-cyber-purple to-cyber-cyan mx-auto mt-4"></div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Module 1 -->
+                <div class="glass-panel p-6 rounded-xl hover:-translate-y-1 transition-all duration-300">
+                    <div class="flex justify-between items-center mb-4">
+                        <span class="px-2 py-1 bg-cyber-cyan/10 text-cyber-cyan text-3xs uppercase font-mono rounded border border-cyber-cyan/25">Level 01: Core</span>
+                        <span class="font-mono text-2xs text-slate-400">Duration: 4.5 hrs</span>
+                    </div>
+                    <h3 class="font-sora text-lg font-bold text-white mb-2">Neural Network Fundamentals</h3>
+                    <p class="font-inter text-xs text-slate-400 mb-6">Learn the mathematical constructs behind forward propagation, backpropagation, and weights adjustment in neurons.</p>
+                    <div class="space-y-2">
+                        <div class="flex justify-between text-3xs font-mono text-cyber-cyan">
+                            <span>MODULE STATUS</span>
+                            <span>100% COMPLETE</span>
+                        </div>
+                        <div class="w-full bg-cyber-darker h-1.5 rounded-full overflow-hidden">
+                            <div class="bg-cyber-cyan h-full w-full"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Module 2 -->
+                <div class="glass-panel p-6 rounded-xl hover:-translate-y-1 transition-all duration-300">
+                    <div class="flex justify-between items-center mb-4">
+                        <span class="px-2 py-1 bg-cyber-purple/10 text-cyber-purple text-3xs uppercase font-mono rounded border border-cyber-purple/25">Level 02: Advanced</span>
+                        <span class="font-mono text-2xs text-slate-400">Duration: 8.2 hrs</span>
+                    </div>
+                    <h3 class="font-sora text-lg font-bold text-white mb-2">Transformer Model Architectures</h3>
+                    <p class="font-inter text-xs text-slate-400 mb-6">Understand how self-attention mechanisms and multi-head attention blocks revolutionized natural language parsing.</p>
+                    <div class="space-y-2">
+                        <div class="flex justify-between text-3xs font-mono text-cyber-purple">
+                            <span>MODULE STATUS</span>
+                            <span>65% ACTIVE</span>
+                        </div>
+                        <div class="w-full bg-cyber-darker h-1.5 rounded-full overflow-hidden">
+                            <div class="bg-cyber-purple h-full w-[65%]"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Module 3 -->
+                <div class="glass-panel p-6 rounded-xl hover:-translate-y-1 transition-all duration-300">
+                    <div class="flex justify-between items-center mb-4">
+                        <span class="px-2 py-1 bg-cyber-pink/10 text-cyber-pink text-3xs uppercase font-mono rounded border border-cyber-pink/25">Level 03: Expert</span>
+                        <span class="font-mono text-2xs text-slate-400">Duration: 12.0 hrs</span>
+                    </div>
+                    <h3 class="font-sora text-lg font-bold text-white mb-2">AGI & Reinforcement Loops</h3>
+                    <p class="font-inter text-xs text-slate-400 mb-6">Exploring policy gradients, Q-learning, and reward design configurations in simulated complex game environments.</p>
+                    <div class="space-y-2">
+                        <div class="flex justify-between text-3xs font-mono text-cyber-pink">
+                            <span>MODULE STATUS</span>
+                            <span>15% INITIALIZING</span>
+                        </div>
+                        <div class="w-full bg-cyber-darker h-1.5 rounded-full overflow-hidden">
+                            <div class="bg-cyber-pink h-full w-[15%]"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 8. AI NEWS & TRENDS (NEW) -->
+    <section class="py-24 bg-cyber-darker/60" id="news">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="font-sora text-3xl sm:text-5xl font-extrabold text-white mb-4">
+                    Neural <span class="neon-gradient-text">News & Trends</span>
+                </h2>
+                <p class="font-mono text-xs text-cyber-cyan tracking-wider">LIVE TELEMETRY FROM GLOBAL MARKETS</p>
+                <div class="h-0.5 w-24 bg-gradient-to-r from-cyber-cyan to-cyber-purple mx-auto mt-4"></div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <!-- Article 1 -->
+                <div class="glass-panel p-6 rounded-xl flex flex-col md:flex-row gap-6 hover:border-cyber-cyan/30 transition-all duration-300">
+                    <div class="w-full md:w-40 h-40 rounded-lg overflow-hidden shrink-0">
+                        <img src="https://images.unsplash.com/photo-1639762681485-074b7f938ba0?auto=format&fit=crop&q=80&w=400" class="w-full h-full object-cover filter grayscale hover:grayscale-0 transition-all duration-500" alt="Web3 grid abstract">
+                    </div>
+                    <div class="flex flex-col justify-between py-1">
+                        <div>
+                            <span class="font-mono text-3xs text-cyber-cyan">UPDATE // 09.06.2026</span>
+                            <h3 class="font-sora text-lg font-bold text-white mt-1 mb-2">The Convergence of Quantum Compute and Neural Nets</h3>
+                            <p class="font-inter text-xs text-slate-400">Recent trials confirm quantum hardware speeds up transformer optimization routines by an exponential coefficient.</p>
+                        </div>
+                        <a href="#about" class="text-xs font-mono text-cyber-cyan flex items-center gap-1 mt-4">
+                            READ TELEMETRY <span class="material-symbols-outlined text-xs">arrow_outward</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Article 2 -->
+                <div class="glass-panel p-6 rounded-xl flex flex-col md:flex-row gap-6 hover:border-cyber-purple/30 transition-all duration-300">
+                    <div class="w-full md:w-40 h-40 rounded-lg overflow-hidden shrink-0">
+                        <img src="https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&q=80&w=400" class="w-full h-full object-cover filter grayscale hover:grayscale-0 transition-all duration-500" alt="AI fluid shapes">
+                    </div>
+                    <div class="flex flex-col justify-between py-1">
+                        <div>
+                            <span class="font-mono text-3xs text-cyber-purple">UPDATE // 08.06.2026</span>
+                            <h3 class="font-sora text-lg font-bold text-white mt-1 mb-2">Autonomous AI Swarms Redefine E-Commerce Frameworks</h3>
+                            <p class="font-inter text-xs text-slate-400">Decentralized agents coordinate inventory logistics and price-point scaling dynamically without operators.</p>
+                        </div>
+                        <a href="#about" class="text-xs font-mono text-cyber-purple flex items-center gap-1 mt-4">
+                            READ TELEMETRY <span class="material-symbols-outlined text-xs">arrow_outward</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 9. AI STATISTICS DASHBOARD -->
+    <section class="py-24 bg-cyber-dark" id="metrics">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="glass-panel p-8 md:p-12 rounded-3xl relative overflow-hidden">
+                <div class="absolute top-0 right-0 p-8 opacity-5">
+                    <span class="material-symbols-outlined text-[150px] text-cyber-cyan">monitoring</span>
+                </div>
+                
+                <h2 class="font-sora text-2xl sm:text-4xl font-extrabold text-white mb-12 flex items-center gap-3">
+                    <span class="material-symbols-outlined text-cyber-cyan text-3xl">insights</span>
+                    <span>Global Adoption Metrics & Analytics</span>
+                </h2>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-12">
+                    <!-- Metric 1 -->
+                    <div class="glass-panel p-6 rounded-xl border-t border-t-cyber-cyan/20">
+                        <div class="font-mono text-2xs text-slate-400 uppercase tracking-widest mb-1">Global AI Valuation</div>
+                        <div class="font-sora text-4xl text-cyber-cyan font-black">$2.4T</div>
+                        <div class="flex items-center gap-1 text-cyber-cyan text-3xs font-mono mt-2">
+                            <span class="material-symbols-outlined text-xs">trending_up</span>
+                            <span>+48.6% YoY GROWTH RATE</span>
+                        </div>
+                    </div>
+
+                    <!-- Metric 2 -->
+                    <div class="glass-panel p-6 rounded-xl border-t border-t-cyber-purple/20">
+                        <div class="font-mono text-2xs text-slate-400 uppercase tracking-widest mb-1">Enterprise Integration</div>
+                        <div class="font-sora text-4xl text-cyber-purple font-black">74.2%</div>
+                        <div class="flex items-center gap-1 text-cyber-purple text-3xs font-mono mt-2">
+                            <span class="material-symbols-outlined text-xs">hub</span>
+                            <span>ACTIVE CLOUD CONTAINER NODES</span>
+                        </div>
+                    </div>
+
+                    <!-- Metric 3 -->
+                    <div class="glass-panel p-6 rounded-xl border-t border-t-cyber-pink/20">
+                        <div class="font-mono text-2xs text-slate-400 uppercase tracking-widest mb-1">Model Processing Efficiency</div>
+                        <div class="font-sora text-4xl text-cyber-pink font-black">16.8x</div>
+                        <div class="flex items-center gap-1 text-cyber-pink text-3xs font-mono mt-2">
+                            <span class="material-symbols-outlined text-xs">bolt</span>
+                            <span>COMPUTE SPENT MINIMIZATION</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Dynamic Chart Container -->
+                <div class="glass-panel p-6 rounded-xl border border-white/5 relative bg-cyber-darker/60">
+                    <div class="flex justify-between items-center mb-6 flex-wrap gap-4">
+                        <div class="font-mono text-xs text-slate-300">REAL-TIME TRAFFIC FLOW GENERATION</div>
+                        <div class="flex gap-2">
+                            <button onclick="updateChartType('line')" class="px-3 py-1 bg-cyber-cyan/15 text-cyber-cyan border border-cyber-cyan/30 text-3xs font-mono rounded">LINE</button>
+                            <button onclick="updateChartType('bar')" class="px-3 py-1 bg-cyber-dark border border-white/10 text-slate-400 hover:text-cyber-cyan text-3xs font-mono rounded">BAR</button>
+                        </div>
+                    </div>
+                    <div class="h-64 sm:h-80 w-full relative">
+                        <canvas id="analytics-canvas-chart" class="w-full h-full"></canvas>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 10. CLIENT WEBSITE REQUEST FORM -->
+    <section class="py-24 bg-cyber-darker/60" id="form">
+        <div class="max-w-4xl mx-auto px-6">
+            <div class="glass-panel p-8 md:p-12 rounded-3xl border-t border-t-cyber-cyan/20 shadow-2xl relative overflow-hidden">
+                <!-- Decorative console design elements -->
+                <div class="absolute top-0 right-0 w-32 h-1 bg-gradient-to-l from-cyber-cyan to-cyber-purple"></div>
+                <div class="absolute top-0 left-0 p-4 font-mono text-[9px] text-cyber-cyan/40">SYSTEM://INJECT_FORM_ROUTINE</div>
+                
+                <div class="text-center mb-12 pt-4">
+                    <span class="material-symbols-outlined text-4xl text-cyber-cyan mb-2">settings_input_component</span>
+                    <h2 class="font-sora text-2xl sm:text-4xl font-extrabold text-white mb-2">Architect Your Custom Solution</h2>
+                    <p class="font-inter text-slate-400 text-sm">Submit your requirements to launch custom AI website development and optimization.</p>
+                </div>
+
+                <form id="project-request-form" class="space-y-8">
+                    <!-- Client Name & Email -->
+                    <div class="grid md:grid-cols-2 gap-8">
+                        <div class="relative">
+                            <input type="text" id="client-name" required class="w-full bg-cyber-darker/60 border-b border-white/10 focus:border-cyber-cyan focus:ring-0 text-white font-inter py-3 px-4 rounded-t-lg transition-all placeholder-transparent peer" placeholder="Operator Name" />
+                            <label for="client-name" class="absolute left-4 top-3 font-mono text-2xs text-slate-500 pointer-events-none transition-all peer-focus:-top-4 peer-focus:text-cyber-cyan peer-focus:text-3xs peer-[:not(:placeholder-shown)]:-top-4 peer-[:not(:placeholder-shown)]:text-cyber-cyan peer-[:not(:placeholder-shown)]:text-3xs">CLIENT NAME</label>
+                        </div>
+                        <div class="relative">
+                            <input type="email" id="client-email" required class="w-full bg-cyber-darker/60 border-b border-white/10 focus:border-cyber-cyan focus:ring-0 text-white font-inter py-3 px-4 rounded-t-lg transition-all placeholder-transparent peer" placeholder="Protocol" />
+                            <label for="client-email" class="absolute left-4 top-3 font-mono text-2xs text-slate-500 pointer-events-none transition-all peer-focus:-top-4 peer-focus:text-cyber-cyan peer-focus:text-3xs peer-[:not(:placeholder-shown)]:-top-4 peer-[:not(:placeholder-shown)]:text-cyber-cyan peer-[:not(:placeholder-shown)]:text-3xs">EMAIL ADDRESS</label>
+                        </div>
+                    </div>
+
+                    <!-- Phone Number & Address -->
+                    <div class="grid md:grid-cols-2 gap-8">
+                        <div class="relative">
+                            <input type="tel" id="client-phone" required class="w-full bg-cyber-darker/60 border-b border-white/10 focus:border-cyber-cyan focus:ring-0 text-white font-inter py-3 px-4 rounded-t-lg transition-all placeholder-transparent peer" placeholder="Signal Link" />
+                            <label for="client-phone" class="absolute left-4 top-3 font-mono text-2xs text-slate-500 pointer-events-none transition-all peer-focus:-top-4 peer-focus:text-cyber-cyan peer-focus:text-3xs peer-[:not(:placeholder-shown)]:-top-4 peer-[:not(:placeholder-shown)]:text-cyber-cyan peer-[:not(:placeholder-shown)]:text-3xs">PHONE NUMBER</label>
+                        </div>
+                        <div class="relative">
+                            <input type="text" id="client-address" required class="w-full bg-cyber-darker/60 border-b border-white/10 focus:border-cyber-cyan focus:ring-0 text-white font-inter py-3 px-4 rounded-t-lg transition-all placeholder-transparent peer" placeholder="Vector Location" />
+                            <label for="client-address" class="absolute left-4 top-3 font-mono text-2xs text-slate-500 pointer-events-none transition-all peer-focus:-top-4 peer-focus:text-cyber-cyan peer-focus:text-3xs peer-[:not(:placeholder-shown)]:-top-4 peer-[:not(:placeholder-shown)]:text-cyber-cyan peer-[:not(:placeholder-shown)]:text-3xs">PHYSICAL ADDRESS</label>
+                        </div>
+                    </div>
+
+                    <!-- Category & Type -->
+                    <div class="grid md:grid-cols-2 gap-8">
+                        <div>
+                            <label class="block font-mono text-3xs text-slate-500 mb-2">WEBSITE CATEGORY</label>
+                            <select id="client-category" required class="w-full bg-cyber-darker/60 border border-white/10 focus:border-cyber-cyan focus:ring-0 text-white rounded-lg py-3 px-4 font-inter text-sm">
+                                <option value="" disabled selected>Select Category</option>
+                                <option value="AI Startup">AI Startup / Tech Ecosystem</option>
+                                <option value="SaaS Platform">SaaS Product / Dashboard</option>
+                                <option value="E-commerce">Futuristic E-Commerce</option>
+                                <option value="Creative Portfolio">Creative Developer Portfolio</option>
+                                <option value="Web3 Decentralized">Web3 Decentralized Application</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block font-mono text-3xs text-slate-500 mb-2">TYPE OF WEBSITE NEEDED</label>
+                            <select id="client-type" required class="w-full bg-cyber-darker/60 border border-white/10 focus:border-cyber-cyan focus:ring-0 text-white rounded-lg py-3 px-4 font-inter text-sm">
+                                <option value="" disabled selected>Select Type</option>
+                                <option value="Single Page App">Single Page App (SPA) + Shaders</option>
+                                <option value="Multi-page Hub">Multi-page Portal Hub</option>
+                                <option value="WebGL Dynamic">Interactive WebGL Experience</option>
+                                <option value="Consulting Custom">Custom Enterprise Build</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Budget Range & Description -->
+                    <div class="grid md:grid-cols-1 gap-8">
+                        <div>
+                            <label class="block font-mono text-3xs text-slate-500 mb-2">BUDGET RANGE (RESOURCE ALLOCATION)</label>
+                            <div class="grid grid-cols-2 sm:grid-cols-4 gap-4">
+                                <label class="border border-white/10 rounded-lg p-3 text-center cursor-pointer hover:border-cyber-cyan hover:bg-cyber-cyan/5 transition-all block relative">
+                                    <input type="radio" name="client-budget" value="1.5k-5k" required class="sr-only peer" />
+                                    <span class="font-mono text-xs block text-slate-300 peer-checked:text-cyber-cyan">$1.5K - $5K</span>
+                                </label>
+                                <label class="border border-white/10 rounded-lg p-3 text-center cursor-pointer hover:border-cyber-cyan hover:bg-cyber-cyan/5 transition-all block relative">
+                                    <input type="radio" name="client-budget" value="5k-15k" class="sr-only peer" />
+                                    <span class="font-mono text-xs block text-slate-300 peer-checked:text-cyber-cyan">$5K - $15K</span>
+                                </label>
+                                <label class="border border-white/10 rounded-lg p-3 text-center cursor-pointer hover:border-cyber-cyan hover:bg-cyber-cyan/5 transition-all block relative">
+                                    <input type="radio" name="client-budget" value="15k-30k" class="sr-only peer" />
+                                    <span class="font-mono text-xs block text-slate-300 peer-checked:text-cyber-cyan">$15K - $30K</span>
+                                </label>
+                                <label class="border border-white/10 rounded-lg p-3 text-center cursor-pointer hover:border-cyber-cyan hover:bg-cyber-cyan/5 transition-all block relative">
+                                    <input type="radio" name="client-budget" value="30k+" class="sr-only peer" />
+                                    <span class="font-mono text-xs block text-slate-300 peer-checked:text-cyber-cyan">$30K+ (Enterprise)</span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <div class="relative">
+                            <textarea id="client-desc" required rows="4" class="w-full bg-cyber-darker/60 border-b border-white/10 focus:border-cyber-cyan focus:ring-0 text-white font-inter py-3 px-4 rounded-t-lg transition-all placeholder-transparent peer" placeholder="Manifest"></textarea>
+                            <label for="client-desc" class="absolute left-4 top-3 font-mono text-2xs text-slate-500 pointer-events-none transition-all peer-focus:-top-4 peer-focus:text-cyber-cyan peer-focus:text-3xs peer-[:not(:placeholder-shown)]:-top-4 peer-[:not(:placeholder-shown)]:text-cyber-cyan peer-[:not(:placeholder-shown)]:text-3xs">PROJECT DESCRIPTION & SPECIFICATIONS</label>
+                        </div>
+                    </div>
+
+                    <!-- Custom Form validation prompt -->
+                    <div id="form-feedback" class="hidden font-mono text-xs text-cyber-cyan p-4 border border-cyber-cyan/20 bg-cyber-cyan/5 rounded"></div>
+
+                    <!-- Submit Button -->
+                    <div class="text-center pt-4">
+                        <button type="submit" class="btn-cyber px-16 py-5 rounded-lg font-mono text-xs font-bold uppercase tracking-wider text-cyber-dark w-full sm:w-auto">
+                            INITIALIZE REQUEST ROUTINE
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- 11. CONTACT SECTION -->
+    <section class="py-24 bg-cyber-dark border-t border-white/5" id="contact">
+        <div class="max-w-4xl mx-auto px-6 text-center">
+            <div class="glass-panel p-8 md:p-12 rounded-2xl relative overflow-hidden inline-block w-full">
+                <!-- Glow corner decorations -->
+                <div class="absolute -top-12 -left-12 w-32 h-32 bg-cyber-cyan/10 rounded-full blur-2xl"></div>
+                <div class="absolute -bottom-12 -right-12 w-32 h-32 bg-cyber-purple/10 rounded-full blur-2xl"></div>
+
+                <span class="material-symbols-outlined text-4xl text-cyber-purple mb-4">mail</span>
+                <h2 class="font-sora text-2xl sm:text-4xl font-extrabold text-white mb-6">Direct Channel Communication</h2>
+                
+                <div class="space-y-4 max-w-lg mx-auto">
+                    <p class="font-inter text-slate-400 text-sm sm:text-base leading-relaxed">
+                        If you want a customised website, contact me at:
+                    </p>
+                    <div class="flex items-center justify-center gap-3">
+                        <a href="mailto:chvivekchetan@gmail.com" class="font-mono text-lg sm:text-2xl font-bold text-cyber-cyan hover:text-cyber-purple transition-all duration-300">
+                            chvivekchetan@gmail.com
+                        </a>
+                        <button onclick="copyEmail()" class="w-8 h-8 rounded-full bg-cyber-cyan/15 hover:bg-cyber-cyan/35 text-cyber-cyan flex items-center justify-center transition-all" title="Copy Email">
+                            <span id="copy-icon" class="material-symbols-outlined text-sm">content_copy</span>
+                        </button>
+                    </div>
+                    <div id="copy-confirm" class="hidden text-3xs font-mono text-cyber-cyan animate-pulse">EMAIL PROTOCOL COPIED TO SYSTEM CLIPBOARD</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 12. PREMIUM FOOTER -->
+    <footer class="bg-cyber-darker text-slate-400 border-t border-cyber-cyan/10 py-16">
+        <div class="max-w-7xl mx-auto px-6 grid grid-cols-1 md:grid-cols-4 gap-12 mb-12">
+            <!-- Col 1 -->
+            <div class="md:col-span-2 space-y-4">
+                <div class="font-sora text-xl font-extrabold text-white flex items-center gap-2">
+                    <span class="material-symbols-outlined text-cyber-cyan">grain</span>
+                    <span>Vivek Chetan</span>
+                </div>
+                <p class="font-inter text-xs text-slate-500 max-w-sm">
+                    The intersection of structural programming, machine interfaces, and sentient graphics systems. Shaping digital realities one pixel at a time.
+                </p>
+                <!-- Cyber Social Links -->
+                <div class="flex gap-4 pt-4">
+                    <a href="#" class="w-8 h-8 rounded-full border border-white/10 hover:border-cyber-cyan hover:text-cyber-cyan flex items-center justify-center transition-all">
+                        <span class="material-symbols-outlined text-sm">share</span>
+                    </a>
+                    <a href="#" class="w-8 h-8 rounded-full border border-white/10 hover:border-cyber-purple hover:text-cyber-purple flex items-center justify-center transition-all">
+                        <span class="material-symbols-outlined text-sm">terminal</span>
+                    </a>
+                    <a href="#" class="w-8 h-8 rounded-full border border-white/10 hover:border-cyber-cyan hover:text-cyber-cyan flex items-center justify-center transition-all">
+                        <span class="material-symbols-outlined text-sm">alternate_email</span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Col 2 -->
+            <div>
+                <h4 class="font-mono text-xs text-white uppercase tracking-wider mb-6">NAVIGATION</h4>
+                <ul class="space-y-3 font-inter text-xs">
+                    <li><a class="hover:text-cyber-cyan transition-colors" href="#about">About Architecture</a></li>
+                    <li><a class="hover:text-cyber-cyan transition-colors" href="#tech">Technologies Frontier</a></li>
+                    <li><a class="hover:text-cyber-cyan transition-colors" href="#tools">Neural Utilities</a></li>
+                    <li><a class="hover:text-cyber-cyan transition-colors" href="#learning">Learning Hub</a></li>
+                </ul>
+            </div>
+
+            <!-- Col 3 -->
+            <div>
+                <h4 class="font-mono text-xs text-white uppercase tracking-wider mb-6">DIRECT PROTOCOL</h4>
+                <div class="space-y-3 font-mono text-xs text-slate-500">
+                    <p class="text-cyber-cyan">chvivekchetan@gmail.com</p>
+                    <p>Silicon Valley Ecosystem</p>
+                    <p>Subgrid: V-2026 Proto-City</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="max-w-7xl mx-auto px-6 pt-8 border-t border-white/5 flex flex-col sm:flex-row justify-between items-center gap-6">
+            <div class="font-mono text-3xs text-slate-600">
+                © 2026 VIVEK CHETAN — THE FUTURE OF COGNITIVE SYSTEM INTERFACES
+            </div>
+            <div class="flex gap-6 font-mono text-3xs text-slate-600">
+                <a class="hover:text-cyber-cyan transition-colors" href="#">PRIVACY PARADIGM</a>
+                <a class="hover:text-cyber-cyan transition-colors" href="#">TERMS OF SYNTHESIS</a>
+                <a class="hover:text-cyber-cyan transition-colors" href="#">COOKIES POLICY</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- 13. FLOATING AI CHATBOT SYSTEM -->
+    <div id="chatbot-wrapper" class="fixed bottom-6 right-6 z-50">
+        <!-- Glow bubble button -->
+        <button onclick="toggleChat()" id="chat-bubble" class="w-14 h-14 rounded-full bg-gradient-to-r from-cyber-cyan to-cyber-purple flex items-center justify-center text-cyber-dark shadow-[0_0_20px_rgba(0,242,255,0.4)] hover:scale-105 active:scale-95 transition-all duration-300 relative group">
+            <span class="absolute inset-0 rounded-full bg-gradient-to-r from-cyber-cyan to-cyber-purple blur-md opacity-40 group-hover:opacity-80 transition-opacity"></span>
+            <span id="chat-icon" class="material-symbols-outlined text-2xl relative z-10">smart_toy</span>
+        </button>
+
+        <!-- Expanded Chat Box -->
+        <div id="chat-box" class="hidden absolute bottom-20 right-0 w-80 sm:w-96 glass-panel rounded-2xl border border-cyber-cyan/30 shadow-[0_15px_50px_rgba(0,0,0,0.5)] overflow-hidden flex flex-col h-[480px]">
+            <!-- Header -->
+            <div class="bg-gradient-to-r from-cyber-darker via-cyber-dark to-cyber-darker px-4 py-3 border-b border-cyber-cyan/20 flex justify-between items-center">
+                <div class="flex items-center gap-2">
+                    <span class="w-2.5 h-2.5 rounded-full bg-cyber-cyan animate-pulse"></span>
+                    <span class="font-mono text-2xs text-cyber-cyan font-bold">VC-BOT CORE V1.2</span>
+                </div>
+                <button onclick="toggleChat()" class="text-slate-400 hover:text-white transition-colors">
+                    <span class="material-symbols-outlined text-sm">close</span>
+                </button>
+            </div>
+
+            <!-- Messages Window -->
+            <div id="chat-messages" class="flex-1 p-4 overflow-y-auto space-y-4 font-inter text-xs bg-cyber-darker/80 scrollbar-thin">
+                <!-- Bot Intro Message -->
+                <div class="flex gap-2 max-w-[85%]">
+                    <div class="w-7 h-7 rounded-full bg-cyber-cyan/15 border border-cyber-cyan/35 flex items-center justify-center shrink-0">
+                        <span class="material-symbols-outlined text-xs text-cyber-cyan">smart_toy</span>
+                    </div>
+                    <div class="bg-cyber-dark p-3 rounded-lg border border-white/5 text-slate-300">
+                        Greeting Operator. I am the cognitive intelligence node of Vivek Chetan's workspace. What paradigm shall we explore?
+                    </div>
+                </div>
+            </div>
+
+            <!-- Predefined Queries -->
+            <div class="px-4 py-2 border-t border-white/5 flex gap-2 overflow-x-auto scrollbar-none shrink-0 bg-cyber-dark/40">
+                <button onclick="sendQuickQuery('Who is Vivek Chetan?')" class="px-3 py-1 bg-cyber-cyan/10 hover:bg-cyber-cyan/20 border border-cyber-cyan/20 text-cyber-cyan text-3xs font-mono rounded shrink-0 transition-colors">Who is Vivek?</button>
+                <button onclick="sendQuickQuery('How to build a website?')" class="px-3 py-1 bg-cyber-purple/10 hover:bg-cyber-purple/20 border border-cyber-purple/20 text-cyber-purple text-3xs font-mono rounded shrink-0 transition-colors">Request Site</button>
+                <button onclick="sendQuickQuery('Explore tech stack')" class="px-3 py-1 bg-cyber-pink/10 hover:bg-cyber-pink/20 border border-cyber-pink/20 text-cyber-pink text-3xs font-mono rounded shrink-0 transition-colors">Tech Stack</button>
+            </div>
+
+            <!-- Input Form -->
+            <form id="chat-form" class="p-3 border-t border-white/5 flex gap-2 items-center bg-cyber-dark">
+                <input type="text" id="chat-input" required class="flex-1 bg-cyber-darker border border-white/10 rounded-lg py-2 px-3 text-white text-xs focus:ring-cyber-cyan focus:border-cyber-cyan" placeholder="Signal query..." autocomplete="off" />
+                <button type="submit" class="w-8 h-8 rounded-lg bg-cyber-cyan text-cyber-dark flex items-center justify-center shrink-0 hover:bg-cyber-purple hover:text-white transition-all">
+                    <span class="material-symbols-outlined text-sm">send</span>
+                </button>
+            </form>
+        </div>
+    </div>
+
+
+    <!-- ==========================================
+         JAVASCRIPT LOGIC
+         ========================================== -->
+    <script>
+        // ------------------------------------------
+        // A. SYSTEM BOOT LOADER SEQUENCER
+        // ------------------------------------------
+        const bootLines = [
+            "SYSTEM INITIALIZE PROMPT: OK",
+            "READING LOCAL PARADIGMS...",
+            "INITIALIZING NEURAL NETS [OK]",
+            "SETTING SHADER MATRICES [OK]",
+            "CONFIGURING GPU CORE BUFFERS [OK]",
+            "LOADING ASSETS FOR OPERATOR: VIVEK CHETAN...",
+            "ENABLING CURSOR GLOW EMITTERS [OK]",
+            "PREPARING DYNAMIC CHARTS METRIC PIPELINES [OK]",
+            "DETERMINING INTERFACE COMPRESSION PARADIGMS [OK]",
+            "SYSTEM STATUS: 100% STABLE",
+            "DEPLOYING WEB PORTAL..."
+        ];
+
+        let currentLine = 0;
+        const consoleEl = document.getElementById("boot-console");
+        const progressBar = document.getElementById("boot-progress-bar");
+        const percentEl = document.getElementById("boot-percent");
+
+        function executeBoot() {
+            if (currentLine < bootLines.length) {
+                // Add console log lines
+                const line = document.createElement("div");
+                line.className = "boot-console-line text-green-400 font-mono";
+                line.innerText = `>> ${bootLines[currentLine]}`;
+                consoleEl.appendChild(line);
+                consoleEl.scrollTop = consoleEl.scrollHeight;
+
+                currentLine++;
+
+                // Update Progress bar
+                const percent = Math.round((currentLine / bootLines.length) * 100);
+                progressBar.style.width = `${percent}%`;
+                percentEl.innerText = `${percent}%`;
+
+                // Add random delays to mimic actual loading
+                setTimeout(executeBoot, 200 + Math.random() * 250);
+            } else {
+                // Complete boot
+                setTimeout(() => {
+                    const bootScreen = document.getElementById("boot-screen");
+                    bootScreen.style.opacity = 0;
+                    bootScreen.style.visibility = "hidden";
+                    document.body.classList.remove("booting");
+                    
+                    // Trigger chart animation once booted
+                    initChart();
+                }, 600);
+            }
+        }
+
+        // Run boot sequence on load
+        window.addEventListener("DOMContentLoaded", () => {
+            setTimeout(executeBoot, 500);
+        });
+
+        // ------------------------------------------
+        // B. CUSTOM particles BACKGROUND
+        // ------------------------------------------
+        const canvasParticles = document.getElementById('particles-canvas');
+        const ctxP = canvasParticles.getContext('2d');
+
+        let particles = [];
+        const maxParticles = 60;
+
+        function resizeParticlesCanvas() {
+            canvasParticles.width = window.innerWidth;
+            canvasParticles.height = window.innerHeight;
+        }
+
+        window.addEventListener('resize', resizeParticlesCanvas);
+        resizeParticlesCanvas();
+
+        class Particle {
+            constructor() {
+                this.x = Math.random() * canvasParticles.width;
+                this.y = Math.random() * canvasParticles.height;
+                this.vx = (Math.random() - 0.5) * 0.4;
+                this.vy = (Math.random() - 0.5) * 0.4;
+                this.radius = Math.random() * 2;
+                this.color = Math.random() > 0.5 ? '#00f2ff' : '#b600f8';
+                this.alpha = Math.random();
+            }
+
+            draw() {
+                ctxP.save();
+                ctxP.globalAlpha = this.alpha;
+                ctxP.beginPath();
+                ctxP.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
+                ctxP.fillStyle = this.color;
+                ctxP.shadowBlur = 8;
+                ctxP.shadowColor = this.color;
+                ctxP.fill();
+                ctxP.restore();
+            }
+
+            update() {
+                this.x += this.vx;
+                this.y += this.vy;
+
+                // Bounce off edges
+                if (this.x < 0 || this.x > canvasParticles.width) this.vx = -this.vx;
+                if (this.y < 0 || this.y > canvasParticles.height) this.vy = -this.vy;
+            }
+        }
+
+        // Initialize particles
+        for(let i = 0; i < maxParticles; i++) {
+            particles.push(new Particle());
+        }
+
+        function animateParticles() {
+            ctxP.clearRect(0, 0, canvasParticles.width, canvasParticles.height);
+            particles.forEach(p => {
+                p.update();
+                p.draw();
+            });
+
+            // Draw connection lines for neural link visual
+            for(let i = 0; i < particles.length; i++) {
+                for(let j = i + 1; j < particles.length; j++) {
+                    const dist = Math.hypot(particles[i].x - particles[j].x, particles[i].y - particles[j].y);
+                    if(dist < 110) {
+                        ctxP.save();
+                        ctxP.globalAlpha = (1 - (dist/110)) * 0.15;
+                        ctxP.beginPath();
+                        ctxP.moveTo(particles[i].x, particles[i].y);
+                        ctxP.lineTo(particles[j].x, particles[j].y);
+                        ctxP.strokeStyle = particles[i].color;
+                        ctxP.lineWidth = 0.5;
+                        ctxP.stroke();
+                        ctxP.restore();
+                    }
+                }
+            }
+            requestAnimationFrame(animateParticles);
+        }
+        animateParticles();
+
+        // ------------------------------------------
+        // C. INTERACTIVE CURSOR GLOW EFFECT
+        // ------------------------------------------
+        const cursorGlow = document.getElementById('cursor-glow');
+        window.addEventListener('mousemove', (e) => {
+            cursorGlow.style.left = `${e.clientX}px`;
+            cursorGlow.style.top = `${e.clientY}px`;
+        });
+
+        // ------------------------------------------
+        // D. DARK/LIGHT MODE TOGGLE MODULE
+        // ------------------------------------------
+        const themeToggleBtn = document.getElementById('theme-toggle');
+        const themeToggleIcon = document.getElementById('theme-toggle-icon');
+
+        themeToggleBtn.addEventListener('click', () => {
+            if (document.documentElement.classList.contains('dark')) {
+                // Switch to light
+                document.documentElement.classList.remove('dark');
+                document.documentElement.classList.add('light');
+                themeToggleIcon.innerText = 'dark_mode';
+                document.body.style.backgroundColor = '#f8fafc';
+                document.body.style.color = '#1e293b';
+                
+                // Update chart config for light mode if instantiated
+                if(dashboardChart) {
+                    dashboardChart.options.scales.x.grid.color = 'rgba(0, 0, 0, 0.05)';
+                    dashboardChart.options.scales.y.grid.color = 'rgba(0, 0, 0, 0.05)';
+                    dashboardChart.options.scales.x.ticks.color = '#475569';
+                    dashboardChart.options.scales.y.ticks.color = '#475569';
+                    dashboardChart.update();
+                }
+            } else {
+                // Switch to dark
+                document.documentElement.classList.remove('light');
+                document.documentElement.classList.add('dark');
+                themeToggleIcon.innerText = 'light_mode';
+                document.body.style.backgroundColor = '#0b0813';
+                document.body.style.color = '#f1f5f9';
+                
+                // Update chart config for dark mode
+                if(dashboardChart) {
+                    dashboardChart.options.scales.x.grid.color = 'rgba(255, 255, 255, 0.05)';
+                    dashboardChart.options.scales.y.grid.color = 'rgba(255, 255, 255, 0.05)';
+                    dashboardChart.options.scales.x.ticks.color = '#94a3b8';
+                    dashboardChart.options.scales.y.ticks.color = '#94a3b8';
+                    dashboardChart.update();
+                }
+            }
+        });
+
+        // ------------------------------------------
+        // E. MOBILE MENU DRAWER CONTROLLER
+        // ------------------------------------------
+        const mobileBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        mobileBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        function toggleMobileMenu() {
+            mobileMenu.classList.add('hidden');
+        }
+
+        // ------------------------------------------
+        // F. WebGL HERO SHADER IMPLEMENTATION
+        // ------------------------------------------
+        (function() {
+            const canvas = document.getElementById('shader-canvas-hero');
+            if(!canvas) return;
+
+            const gl = canvas.getContext('webgl') || canvas.getContext('experimental-webgl');
+            if (!gl) return;
+
+            function syncSize() {
+                const w = canvas.clientWidth || 800;
+                const h = canvas.clientHeight || 600;
+                if (canvas.width !== w || canvas.height !== h) {
+                    canvas.width = w;
+                    canvas.height = h;
+                }
+            }
+
+            if (typeof ResizeObserver !== 'undefined') {
+                new ResizeObserver(syncSize).observe(canvas);
+            }
+            syncSize();
+
+            const vs = `
+                attribute vec2 a_position;
+                varying vec2 v_texCoord;
+                void main() {
+                    v_texCoord = a_position * 0.5 + 0.5;
+                    gl_Position = vec4(a_position, 0.0, 1.0);
+                }
+            `;
+
+            const fs = `
+                precision highp float;
+                varying vec2 v_texCoord;
+                uniform float u_time;
+                uniform vec2 u_resolution;
+                uniform vec2 u_mouse;
+                uniform float u_isLightMode;
+
+                void main() {
+                    vec2 uv = v_texCoord;
+                    vec2 mouseNormal = u_mouse / u_resolution;
+                    
+                    float t = u_time * 0.15;
+                    
+                    // Deep plasma base colors
+                    vec3 baseDark = vec3(0.04, 0.02, 0.08);
+                    vec3 baseLight = vec3(0.97, 0.98, 1.0);
+                    vec3 color = mix(baseDark, baseLight, u_isLightMode);
+                    
+                    // Render neural waves
+                    for(float i = 1.0; i < 4.0; i++) {
+                        uv.x += sin(uv.y * 2.5 * i + t) * 0.08;
+                        uv.y += cos(uv.x * 2.5 * i + t) * 0.08;
+                        float dist = length(uv - mouseNormal);
+                        float glow = 0.003 / (dist * dist + 0.001);
+                        
+                        // Cyber glow cyan vs purple mix
+                        vec3 glowColor = mix(vec3(0.0, 0.95, 1.0), vec3(0.71, 0.0, 0.97), sin(t) * 0.5 + 0.5);
+                        color += glowColor * glow * (0.8 / i) * (1.0 - u_isLightMode * 0.5);
+                    }
+                    
+                    // Cyber Grid lines
+                    vec2 grid = fract(uv * 18.0);
+                    float line = smoothstep(0.025, 0.0, abs(grid.x - 0.5)) + smoothstep(0.025, 0.0, abs(grid.y - 0.5));
+                    
+                    vec3 lineColor = mix(vec3(0.5, 0.0, 0.8), vec3(0.7, 0.8, 0.9), u_isLightMode);
+                    color += lineColor * line * (0.06 - u_isLightMode * 0.03);
+                    
+                    gl_FragColor = vec4(color, 1.0);
+                }
+            `;
+
+            function createShader(type, src) {
+                const s = gl.createShader(type);
+                gl.shaderSource(s, src);
+                gl.compileShader(s);
+                return s;
+            }
+
+            const prog = gl.createProgram();
+            gl.attachShader(prog, createShader(gl.VERTEX_SHADER, vs));
+            gl.attachShader(prog, createShader(gl.FRAGMENT_SHADER, fs));
+            gl.linkProgram(prog);
+            gl.useProgram(prog);
+
+            const buffer = gl.createBuffer();
+            gl.bindBuffer(gl.ARRAY_BUFFER, buffer);
+            gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1, 1,-1, -1,1, 1,1]), gl.STATIC_DRAW);
+
+            const posLoc = gl.getAttribLocation(prog, 'a_position');
+            gl.enableVertexAttribArray(posLoc);
+            gl.vertexAttribPointer(posLoc, 2, gl.FLOAT, false, 0, 0);
+
+            const uTime = gl.getUniformLocation(prog, 'u_time');
+            const uRes = gl.getUniformLocation(prog, 'u_resolution');
+            const uMouse = gl.getUniformLocation(prog, 'u_mouse');
+            const uLightMode = gl.getUniformLocation(prog, 'u_isLightMode');
+
+            let mouse = { x: canvas.width / 2, y: canvas.height / 2 };
+            window.addEventListener('mousemove', (e) => {
+                const r = canvas.getBoundingClientRect();
+                const nx = (e.clientX - r.left) / r.width;
+                const ny = 1.0 - (e.clientY - r.top) / r.height;
+                mouse.x = nx * canvas.width;
+                mouse.y = ny * canvas.height;
+            });
+
+            function draw(t) {
+                syncSize();
+                gl.viewport(0, 0, canvas.width, canvas.height);
+                gl.uniform1f(uTime, t * 0.001);
+                gl.uniform2f(uRes, canvas.width, canvas.height);
+                gl.uniform2f(uMouse, mouse.x, mouse.y);
+                
+                const isLight = document.documentElement.classList.contains('light') ? 1.0 : 0.0;
+                gl.uniform1f(uLightMode, isLight);
+
+                gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+                requestAnimationFrame(draw);
+            }
+            draw(0);
+        })();
+
+        // ------------------------------------------
+        // G. NEURAL UTILITY HUB SHOWCASE TABS
+        // ------------------------------------------
+        function switchTab(category) {
+            // Update active states
+            const buttons = document.querySelectorAll('.tab-btn');
+            buttons.forEach(btn => {
+                btn.classList.remove('active', 'bg-cyber-cyan/10', 'text-cyber-cyan');
+                btn.classList.add('text-slate-400');
+            });
+            event.target.classList.add('active', 'bg-cyber-cyan/10', 'text-cyber-cyan');
+            event.target.classList.remove('text-slate-400');
+
+            // Filter tools
+            const cards = document.querySelectorAll('.tool-card');
+            cards.forEach(card => {
+                if (category === 'all' || card.getAttribute('data-cat') === category) {
+                    card.style.display = 'block';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        }
+
+        // ------------------------------------------
+        // H. DYNAMIC DASHBOARD CHART COMPONENT
+        // ------------------------------------------
+        let dashboardChart = null;
+        let chartData = {
+            labels: ['00:00', '04:00', '08:00', '12:00', '16:00', '20:00', '24:00'],
+            datasets: [{
+                label: 'Neural Transactions / sec',
+                data: [420, 680, 510, 890, 720, 1100, 950],
+                borderColor: '#00f2ff',
+                backgroundColor: 'rgba(0, 242, 255, 0.05)',
+                borderWidth: 2,
+                pointBackgroundColor: '#00f2ff',
+                pointBorderColor: '#ffffff',
+                pointHoverRadius: 6,
+                fill: true,
+                tension: 0.4
+            }, {
+                label: 'API Core Execution Blocks',
+                data: [250, 410, 320, 580, 460, 890, 710],
+                borderColor: '#b600f8',
+                backgroundColor: 'rgba(182, 0, 248, 0.05)',
+                borderWidth: 2,
+                pointBackgroundColor: '#b600f8',
+                pointBorderColor: '#ffffff',
+                pointHoverRadius: 6,
+                fill: true,
+                tension: 0.4
+            }]
+        };
+
+        function initChart() {
+            const chartCanvas = document.getElementById('analytics-canvas-chart');
+            if(!chartCanvas) return;
+
+            const isDark = document.documentElement.classList.contains('dark');
+            const gridColor = isDark ? 'rgba(255, 255, 255, 0.05)' : 'rgba(0, 0, 0, 0.05)';
+            const textColor = isDark ? '#94a3b8' : '#475569';
+
+            dashboardChart = new Chart(chartCanvas, {
+                type: 'line',
+                data: chartData,
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            display: true,
+                            position: 'top',
+                            labels: {
+                                color: textColor,
+                                font: {
+                                    family: 'Space Mono',
+                                    size: 10
+                                }
+                            }
+                        },
+                        tooltip: {
+                            backgroundColor: '#050308',
+                            titleFont: { family: 'Sora' },
+                            bodyFont: { family: 'Inter' },
+                            borderColor: '#00f2ff',
+                            borderWidth: 1
+                        }
+                    },
+                    scales: {
+                        x: {
+                            grid: { color: gridColor },
+                            ticks: { color: textColor, font: { family: 'Space Mono', size: 9 } }
+                        },
+                        y: {
+                            grid: { color: gridColor },
+                            ticks: { color: textColor, font: { family: 'Space Mono', size: 9 } }
+                        }
+                    }
+                }
+            });
+
+            // Simulate updating metrics live
+            setInterval(() => {
+                if (dashboardChart) {
+                    // Slight variation
+                    dashboardChart.data.datasets[0].data = dashboardChart.data.datasets[0].data.map(val => Math.round(val * (0.95 + Math.random() * 0.1)));
+                    dashboardChart.data.datasets[1].data = dashboardChart.data.datasets[1].data.map(val => Math.round(val * (0.95 + Math.random() * 0.1)));
+                    dashboardChart.update('none'); // silent update
+                }
+            }, 3000);
+        }
+
+        function updateChartType(type) {
+            if(!dashboardChart) return;
+            
+            // Toggle active classes
+            const btns = event.target.parentNode.querySelectorAll('button');
+            btns.forEach(btn => {
+                btn.className = "px-3 py-1 bg-cyber-dark border border-white/10 text-slate-400 hover:text-cyber-cyan text-3xs font-mono rounded";
+            });
+            event.target.className = "px-3 py-1 bg-cyber-cyan/15 text-cyber-cyan border border-cyber-cyan/30 text-3xs font-mono rounded";
+
+            // Recreate chart
+            const chartCanvas = document.getElementById('analytics-canvas-chart');
+            dashboardChart.destroy();
+            
+            const isDark = document.documentElement.classList.contains('dark');
+            const gridColor = isDark ? 'rgba(255, 255, 255, 0.05)' : 'rgba(0, 0, 0, 0.05)';
+            const textColor = isDark ? '#94a3b8' : '#475569';
+
+            dashboardChart = new Chart(chartCanvas, {
+                type: type,
+                data: chartData,
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            labels: { color: textColor, font: { family: 'Space Mono', size: 10 } }
+                        }
+                    },
+                    scales: {
+                        x: { grid: { color: gridColor }, ticks: { color: textColor } },
+                        y: { grid: { color: gridColor }, ticks: { color: textColor } }
+                    }
+                }
+            });
+        }
+
+        // ------------------------------------------
+        // I. CLIENT REQUEST FORM VALIDATOR
+        // ------------------------------------------
+        const requestForm = document.getElementById('project-request-form');
+        const formFeedback = document.getElementById('form-feedback');
+
+        requestForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+
+            // Collect form data
+            const name = document.getElementById('client-name').value;
+            const email = document.getElementById('client-email').value;
+            const phone = document.getElementById('client-phone').value;
+            const address = document.getElementById('client-address').value;
+            const cat = document.getElementById('client-category').value;
+            const type = document.getElementById('client-type').value;
+            const desc = document.getElementById('client-desc').value;
+            
+            // Get selected budget
+            const selectedBudget = document.querySelector('input[name="client-budget"]:checked');
+            const budget = selectedBudget ? selectedBudget.value : 'Unspecified';
+
+            // Custom boot-style message
+            formFeedback.innerHTML = `
+                <div class="space-y-1">
+                    <div>>> VERIFYING IDENTIFICATION SECURITY PROTOCOLS... [SUCCESS]</div>
+                    <div>>> COMPILATION STATUS: VALIDATED</div>
+                    <div>>> DISPATCHING MANIFEST:</div>
+                    <div class="pl-4 text-white">Client: ${name} | Category: ${cat} | Allocation: ${budget}</div>
+                    <div>>> SYSTEM LOG: REQUEST INITIALIZED. VIVEK CHETAN WILL RESPOND TO EMAIL [${email}] WITHIN 12 HOURS.</div>
+                </div>
+            `;
+            formFeedback.classList.remove('hidden');
+
+            // Reset Form fields
+            requestForm.reset();
+        });
+
+        // ------------------------------------------
+        // J. EMAIL PROTOCOL COPY HANDLER
+        // ------------------------------------------
+        function copyEmail() {
+            const emailText = "chvivekchetan@gmail.com";
+            navigator.clipboard.writeText(emailText).then(() => {
+                const confirmText = document.getElementById('copy-confirm');
+                confirmText.classList.remove('hidden');
+                
+                // Copy animation icon update
+                const copyIcon = document.getElementById('copy-icon');
+                copyIcon.innerText = 'check';
+
+                setTimeout(() => {
+                    confirmText.classList.add('hidden');
+                    copyIcon.innerText = 'content_copy';
+                }, 3000);
+            });
+        }
+
+        // ------------------------------------------
+        // K. CHATBOT INTERACTION DRIVER
+        // ------------------------------------------
+        const chatBox = document.getElementById('chat-box');
+        const chatMessages = document.getElementById('chat-messages');
+        const chatForm = document.getElementById('chat-form');
+        const chatInput = document.getElementById('chat-input');
+
+        function toggleChat() {
+            chatBox.classList.toggle('hidden');
+            if (!chatBox.classList.contains('hidden')) {
+                chatInput.focus();
+            }
+        }
+
+        function appendMessage(sender, text) {
+            const messageRow = document.createElement("div");
+            messageRow.className = "flex gap-2 max-w-[85%] " + (sender === 'user' ? 'ml-auto flex-row-reverse' : '');
+
+            // Icon/Avatar
+            const avatar = document.createElement("div");
+            avatar.className = `w-7 h-7 rounded-full flex items-center justify-center shrink-0 border ` + 
+                             (sender === 'user' ? 'bg-cyber-purple/15 border-cyber-purple/35 text-cyber-purple' : 'bg-cyber-cyan/15 border-cyber-cyan/35 text-cyber-cyan');
+            avatar.innerHTML = `<span class="material-symbols-outlined text-xs">${sender === 'user' ? 'person' : 'smart_toy'}</span>`;
+            
+            // Text box
+            const textBox = document.createElement("div");
+            textBox.className = `p-3 rounded-lg border ` + (sender === 'user' ? 'bg-cyber-purple/10 border-cyber-purple/20 text-slate-300' : 'bg-cyber-dark border-white/5 text-slate-300');
+            textBox.innerText = text;
+
+            messageRow.appendChild(avatar);
+            messageRow.appendChild(textBox);
+
+            chatMessages.appendChild(messageRow);
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+        }
+
+        chatForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const text = chatInput.value.trim();
+            if(!text) return;
+
+            appendMessage('user', text);
+            chatInput.value = '';
+
+            // Generate bot reply
+            setTimeout(() => {
+                const response = getBotResponse(text);
+                appendMessage('bot', response);
+            }, 600);
+        });
+
+        function sendQuickQuery(text) {
+            appendMessage('user', text);
+            setTimeout(() => {
+                const response = getBotResponse(text);
+                appendMessage('bot', response);
+            }, 600);
+        }
+
+        function getBotResponse(text) {
+            const lower = text.toLowerCase();
+            if (lower.includes('who is') || lower.includes('vivek')) {
+                return "Vivek Chetan is a premium AI architect specializing in high-performance web systems, custom WebGL visual pipelines, and AGI software engineering.";
+            }
+            if (lower.includes('build') || lower.includes('website') || lower.includes('cost') || lower.includes('request')) {
+                return "To build a custom AI website, please fill out the 'Architect Your Solution' request form on this page, or send details to chvivekchetan@gmail.com.";
+            }
+            if (lower.includes('stack') || lower.includes('technology') || lower.includes('use')) {
+                return "This system is built utilizing React.js, Next.js, Tailwind CSS grid frameworks, and Framer Motion animations for fluid user interaction layers.";
+            }
+            if (lower.includes('hello') || lower.includes('hi') || lower.includes('hey')) {
+                return "Hello Operator! I am online. Ready to discuss AGI paradigms, web architectures, or developer telemetry.";
+            }
+            return "Query logged. My cognitive subroutines recommend submitting a project request form or emailing Vivek directly at chvivekchetan@gmail.com.";
+        }
+    </script>
+</body>
+</html>
